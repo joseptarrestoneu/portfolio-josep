@@ -38,29 +38,29 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--surface-100);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+body{margin:0;background:var(--surface-100);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;
   background-image:radial-gradient(circle,var(--line) 1px,transparent 1.2px);background-size:32px 32px;background-position:16px 16px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 .wrap{max-width:1080px;margin:0 auto}
-.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.label{font-family:var(--mono);font-weight:500;font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,40px);line-height:1.1}
+h2{font-size:clamp(1.875rem,4.6vw,2.5rem);line-height:1.1}
 p{margin:0;max-width:64ch}
 
 /* lectura fàcil: cada bloc té les dues versions */
 .lf{display:none}
 body.easy .lf{display:revert}
 body.easy .std{display:none}
-body.easy{font-size:19px;line-height:1.7}
+body.easy{font-size:1.1875rem;line-height:1.7}
 
 /* capçalera */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line)}
-.jt{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.jt{font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .jt i{font-style:normal;color:var(--accent)}
-.tog{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.tog{display:inline-flex;align-items:center;gap:10px;font:600 0.9375rem var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
 .tog .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink-muted)}
 .tog[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-tint)}
 .tog[aria-pressed="true"] .dot{background:var(--brand);border-color:var(--brand)}
@@ -68,13 +68,13 @@ body.easy{font-size:19px;line-height:1.7}
 
 /* portada */
 .hero{padding-block:72px 56px;display:grid;gap:24px}
-.hero h1{font-size:clamp(46px,8.4vw,92px);line-height:.98;max-width:13ch}
+.hero h1{font-size:clamp(2.875rem,8.4vw,5.75rem);line-height:.98;max-width:13ch}
 .hero h1 span{color:var(--brand)}
-.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink-muted)}
+.hero .lead{font-size:clamp(1.125rem,2.2vw,1.3125rem);color:var(--ink-muted)}
 .today{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;max-width:720px}
-.today .big{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.today .big{font-family:var(--display);font-weight:700;font-size:2.75rem;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
 .today p{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r-md);background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r-md);background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink-muted)}
 
 section{padding-block:56px;border-top:1px solid var(--line)}
@@ -83,21 +83,21 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 /* dades */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:10px;align-content:start}
-.fact .n{font-family:var(--display);font-weight:700;font-size:56px;line-height:1;color:var(--brand)}
-.fact .src{font-family:var(--mono);font-size:12px;color:var(--ink-muted);letter-spacing:.04em}
+.fact .n{font-family:var(--display);font-weight:700;font-size:3.5rem;line-height:1;color:var(--brand)}
+.fact .src{font-family:var(--mono);font-size:0.75rem;color:var(--ink-muted);letter-spacing:.04em}
 .six{display:flex;gap:8px}
 .six i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
 .six i.on{background:var(--brand);border-color:var(--brand)}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:16px}
 .types div{background:var(--card);padding:18px;display:grid;gap:6px}
-.types b{font-family:var(--display);font-size:19px}
-.types span{color:var(--ink-muted);font-size:15px;line-height:1.45}
+.types b{font-family:var(--display);font-size:1.1875rem}
+.types span{color:var(--ink-muted);font-size:0.9375rem;line-height:1.45}
 
 /* objectius */
 .goals{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .goals li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
-.goals .k{font-family:var(--mono);font-size:14px;color:var(--brand);padding-top:4px}
-.goals b{font-family:var(--display);font-size:22px;display:block;margin-bottom:4px;letter-spacing:-.01em}
+.goals .k{font-family:var(--mono);font-size:0.875rem;color:var(--brand);padding-top:4px}
+.goals b{font-family:var(--display);font-size:1.375rem;display:block;margin-bottom:4px;letter-spacing:-.01em}
 
 /* calendari */
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
@@ -107,14 +107,14 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 .door .media img{width:100%;height:100%;object-fit:cover;display:block}
 .door .verb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:var(--vs,22cqi);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px var(--ink)}
 .door .verb.fill{color:var(--brand);-webkit-text-stroke:0}
-.door .play{position:absolute;right:12px;bottom:12px;font:600 13px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.door .play{position:absolute;right:12px;bottom:12px;font:600 0.8125rem var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
 .door .body{padding:20px;display:grid;gap:12px;align-content:start;flex:1}
 .door .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--surface-200);color:var(--ink)}
+.pill{font-family:var(--mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--surface-200);color:var(--ink)}
 .pill.c{background:var(--brand);color:var(--on-brand)}
 .pill.ai{background:var(--brand-tint);color:var(--ink)}
-.door h3{font-size:22px;line-height:1.15}
-.door p{color:var(--ink-muted);font-size:16px}
+.door h3{font-size:1.375rem;line-height:1.15}
+.door p{color:var(--ink-muted);font-size:1rem}
 .door .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 /* porta tancada */
 .door.locked .media{background:var(--surface-200)}
@@ -126,23 +126,24 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 /* com està fet */
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .how div{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px}
-.how b{font-family:var(--display);font-size:20px}
-.how span{color:var(--ink-muted);font-size:15px}
+.how b{font-family:var(--display);font-size:1.25rem}
+.how span{color:var(--ink-muted);font-size:0.9375rem}
 
 /* tancament */
 .end{display:grid;gap:18px;padding-block:64px 40px}
 .end .row{display:flex;gap:12px;flex-wrap:wrap}
-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:14px}
-footer .name{font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink)}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:0.875rem}
+footer .name{font-family:var(--display);font-weight:600;font-size:1.375rem;color:var(--ink)}
+@media (forced-colors: active){.tog[aria-pressed="true"]{border-width:3px}.tog[aria-pressed="true"] .dot{forced-color-adjust:none;background:Highlight;border-color:Highlight}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.note{font-size:14px;color:var(--ink-muted)}
+.note{font-size:0.875rem;color:var(--ink-muted)}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <a class="jt" href="https://joseptarrestoneu.com" aria-label="Josep Tarrés, inici">JT<i>.</i></a>
+    <a class="jt" href="https://joseptarrestoneu.com" aria-label="JT. Josep Tarrés, inici">JT<i>.</i></a>
     <div class="tools">
       <button class="tog" id="easyBtn" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Lectura fàcil</button>
       <button class="tog" id="motionBtn" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Atura les animacions</button>
@@ -155,7 +156,7 @@ footer .name{font-family:var(--display);font-weight:600;font-size:22px;color:var
       <h1>Una barrera que no veus <span>no la pots treure.</span></h1>
       <p class="lead std">Del 30 de novembre al 6 de desembre, cada dia s'obre una porta amb una eina que treu una barrera. Les he fet jo, des del dia a dia d'una entitat social, i les pots provar gratis.</p>
       <p class="lead lf">Cada dia d'aquesta setmana s'obre una porta. A cada porta hi ha una eina. Cada eina ajuda a treure una barrera. Les pots provar gratis.</p>
-      <div class="today" id="today" aria-live="polite"></div>
+      <div class="today" id="today"></div>
     </div>
 
     <section id="per-que" aria-labelledby="h-perque">
@@ -248,19 +249,19 @@ const DOORS=[
  {date:"2026-11-30",verb:"ENTÉN",title:"Simulador d'empatia",ai:"Sense IA",gif:"gifs/enten",tool:"simulador-empatia/",post:"",
   std:"Les barreres que no vivim costen d'imaginar. El simulador et fa notar, durant un minut, com és veure, sentir, llegir o fer clic amb una discapacitat.",
   lf:"Aquesta eina et fa sentir les barreres que viuen altres persones. Per exemple, veure malament o no sentir bé.",
-  alt:"Un mòbil sobre la paraula ENTÉN mostra el simulador: un gràfic de colors es veu com amb daltonisme i després només se'n veu un cercle, com amb glaucoma."},
+  alt:"«Posa't a la pell de l'altre.» Un mòbil sobre la paraula ENTÉN mostra el simulador: un gràfic de colors es veu com amb daltonisme i després només se'n veu un cercle, com amb glaucoma."},
  {date:"2026-12-01",verb:"MIRA",title:"Lupa Clara",ai:"Sense IA",gif:"gifs/mira",tool:"accessibilitat-visual/",post:"",
   std:"Amb baixa visió, la lletra petita d'un prospecte, d'un preu o d'un horari és una barrera de cada dia. La Lupa amplia fins a 8 vegades i posa el text en groc o blanc sobre negre.",
   lf:"Aquesta eina fa la lletra petita més gran. També la posa en groc o blanc sobre negre, perquè es llegeixi millor.",
-  alt:"Un mòbil sobre la paraula MIRA mostra la Lupa Clara: l'etiqueta d'una caixa de medicament es fa gran i passa a lletres grogues sobre fons negre."},
+  alt:"«Amplia el que costa de llegir.» Un mòbil sobre la paraula MIRA mostra la Lupa Clara: l'etiqueta d'una caixa de medicament es fa gran i passa a lletres grogues sobre fons negre."},
  {date:"2026-12-02",verb:"PARLA",title:"Parla amb el nas",ai:"Visió per ordinador, al mòbil",gif:"gifs/parla",tool:"comunicacio-augmentativa/",post:"",
   std:"Hi ha persones que no poden parlar ni fer servir les mans. Amb aquest tauler de pictogrames, la càmera segueix el nas i tancar els ulls un moment és fer clic.",
   lf:"Algunes persones no poden parlar ni moure les mans. Amb aquesta eina poden triar dibuixos movent el nas. L'eina diu la frase en veu alta.",
-  alt:"Un mòbil sobre la paraula PARLA mostra un tauler de pictogrames de colors on es forma la frase jo vull beure aigua."},
+  alt:"«Comunica't sense mans ni veu.» Un mòbil sobre la paraula PARLA mostra un tauler de pictogrames de colors on es forma la frase jo vull beure aigua."},
  {date:"2026-12-03",verb:"ESCOLTA",title:"Signes a veu",ai:"Visió per ordinador, al mòbil",gif:"gifs/escolta",tool:"llenguatge-signes/",post:"",central:true,
   std:"La llengua de signes és la llengua de moltes persones sordes, però poca gent l'entén. Aquesta eina llegeix els signes amb la càmera, els escriu i els diu en veu alta.",
   lf:"Moltes persones sordes parlen amb les mans. Aquesta eina mira les mans, escriu el que diuen i ho diu en veu alta.",
-  alt:"Un mòbil sobre la paraula ESCOLTA mostra l'app Signes a veu: detecta unes mans i escriu la frase hola gràcies sí."},
+  alt:"«Escolta qui parla amb les mans.» Un mòbil sobre la paraula ESCOLTA mostra l'app Signes a veu: detecta unes mans i escriu la frase hola gràcies sí."},
  {date:"2026-12-04",verb:"FES",title:"Rutines pas a pas",ai:"Sense IA",gif:"",tool:"",post:"",
   std:"Fer una tasca amb molts passos pot ser difícil sense suport. Les rutines guien una activitat pas a pas, amb pictograma, foto i veu, per guanyar autonomia.",
   lf:"Algunes tasques tenen molts passos. Aquesta eina t'explica cada pas amb un dibuix, una foto i una veu.",alt:""},
@@ -302,9 +303,9 @@ function render(){
       <div class="body">${meta}<h3>${esc(d.verb.charAt(0)+d.verb.slice(1).toLowerCase())}…</h3>
       <p class="lock">${LOCK}S'obre ${esc(dateLabel(d.date))}</p></div></article>`;
     const media=d.gif
-      ? `<img src="${d.gif}.${still?"jpg":"gif"}" alt="${esc(d.alt)}" loading="lazy">${still?`<button class="play" data-play="${i}">Reprodueix l'animació</button>`:""}`
+      ? `<img src="${d.gif}.${still?"jpg":"gif"}" alt="${esc(d.alt)}" width="720" height="720" loading="lazy">${still?`<button class="play" data-play="${i}">Reprodueix l'animació</button>`:""}`
       : `<div class="verb fill" aria-hidden="true" style="--vs:min(88px,${Math.round(150/d.verb.length)}cqi)">${esc(d.verb)}</div>`;
-    const tool=d.tool?`<a class="btn" href="${esc(d.tool)}">Prova-la</a>`:(d.verb==="PENSA"?"":`<span class="note">L'eina es publicarà aviat en aquesta pàgina.</span>`);
+    const tool=d.tool?`<a class="btn" href="${esc(d.tool)}" aria-label="Prova-la: ${esc(d.title)}">Prova-la</a>`:(d.verb==="PENSA"?"":`<span class="note">L'eina es publicarà aviat en aquesta pàgina.</span>`);
     const post=d.post?`<a class="btn ghost" href="${esc(d.post)}" rel="noopener">Llegeix el post</a>`:"";
     return `<article class="door${d.central?" central":""}" aria-labelledby="d${i}">
       <div class="media">${media}</div>
@@ -330,7 +331,7 @@ function render(){
 }
 $("easyBtn").onclick=()=>{easy=!easy;try{localStorage.setItem("acc-easy",easy?"1":"0")}catch(e){};render()};
 $("motionBtn").onclick=()=>{still=!still;try{localStorage.setItem("acc-still",still?"1":"0")}catch(e){};render()};
-$("cal").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const d=DOORS[+b.dataset.play];const img=b.parentElement.querySelector("img");img.src=d.gif+".gif";b.remove()});
+$("cal").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const d=DOORS[+b.dataset.play];const img=b.parentElement.querySelector("img");img.src=d.gif+".gif";img.tabIndex=-1;b.remove();img.focus({preventScroll:true})});
 render();
 </script>
 </body>
