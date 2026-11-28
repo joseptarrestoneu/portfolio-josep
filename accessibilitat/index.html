@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Setmana de la Discapacitat — Josep Tarrés</title>
+<meta name="description" content="Set dies, set eines que treuen barreres. Setmana de la Discapacitat 2026 de Josep Tarrés.">
+<link rel="canonical" href="https://joseptarrestoneu.com/accessibilitat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joseptarrestoneu.com/accessibilitat/">
+<meta property="og:title" content="Setmana de la Discapacitat 2026">
+<meta property="og:description" content="Set dies, set eines que treuen barreres.">
+<meta property="og:image" content="https://joseptarrestoneu.com/accessibilitat/gifs/enten.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joseptarrestoneu.com/accessibilitat/gifs/enten.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script data-goatcounter="https://joseptarrestoneu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: columna única alineada a l'esquerra, molt d'aire; el calendari de 7 portes és el cor de la pàgina.
+   Guia de marca Josep Tarrés: paper càlid + ink, verd de marca, taronja només al punt de «JT.», sense ombres ni degradats. */
+:root{
+  --surface-100:#f3f1eb; --surface-200:#e9e5db; --ink:#1c1b18; --ink-muted:#5b574d; --line:#cfc9bb;
+  --brand:#1f4d3a; --on-brand:#f3f1eb; --brand-tint:#dfe8e1; --accent:#c2410c; --focus:#1f4d3a; --card:#fbfaf7;
+  --display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --r-md:8px; --r-lg:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --surface-100:#151513; --surface-200:#1f1e1b; --ink:#f1eee6; --ink-muted:#a8a395; --line:#3a3833;
+  --brand:#7fc4a1; --on-brand:#151513; --brand-tint:#2f5a46; --accent:#f08a5d; --focus:#7fc4a1; --card:#1b1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --surface-100:#151513; --surface-200:#1f1e1b; --ink:#f1eee6; --ink-muted:#a8a395; --line:#3a3833;
+  --brand:#7fc4a1; --on-brand:#151513; --brand-tint:#2f5a46; --accent:#f08a5d; --focus:#7fc4a1; --card:#1b1a17; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--surface-100);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background-image:radial-gradient(circle,var(--line) 1px,transparent 1.2px);background-size:32px 32px;background-position:16px 16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1080px;margin:0 auto}
+.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,40px);line-height:1.1}
+p{margin:0;max-width:64ch}
+
+/* lectura fàcil: cada bloc té les dues versions */
+.lf{display:none}
+body.easy .lf{display:revert}
+body.easy .std{display:none}
+body.easy{font-size:19px;line-height:1.7}
+
+/* capçalera */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line)}
+.jt{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.jt i{font-style:normal;color:var(--accent)}
+.tog{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.tog .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink-muted)}
+.tog[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-tint)}
+.tog[aria-pressed="true"] .dot{background:var(--brand);border-color:var(--brand)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+
+/* portada */
+.hero{padding-block:72px 56px;display:grid;gap:24px}
+.hero h1{font-size:clamp(46px,8.4vw,92px);line-height:.98;max-width:13ch}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink-muted)}
+.today{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;max-width:720px}
+.today .big{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.today p{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r-md);background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink-muted)}
+
+section{padding-block:56px;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;margin-bottom:28px}
+
+/* dades */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:10px;align-content:start}
+.fact .n{font-family:var(--display);font-weight:700;font-size:56px;line-height:1;color:var(--brand)}
+.fact .src{font-family:var(--mono);font-size:12px;color:var(--ink-muted);letter-spacing:.04em}
+.six{display:flex;gap:8px}
+.six i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+.six i.on{background:var(--brand);border-color:var(--brand)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:16px}
+.types div{background:var(--card);padding:18px;display:grid;gap:6px}
+.types b{font-family:var(--display);font-size:19px}
+.types span{color:var(--ink-muted);font-size:15px;line-height:1.45}
+
+/* objectius */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.goals li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.goals .k{font-family:var(--mono);font-size:14px;color:var(--brand);padding-top:4px}
+.goals b{font-family:var(--display);font-size:22px;display:block;margin-bottom:4px;letter-spacing:-.01em}
+
+/* calendari */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.door.central{border:2px solid var(--brand)}
+.door .media{aspect-ratio:1/1;background:var(--surface-200);position:relative;border-bottom:1px solid var(--line);container-type:inline-size}
+.door .media img{width:100%;height:100%;object-fit:cover;display:block}
+.door .verb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:var(--vs,22cqi);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.door .verb.fill{color:var(--brand);-webkit-text-stroke:0}
+.door .play{position:absolute;right:12px;bottom:12px;font:600 13px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--ink-muted);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.door .body{padding:20px;display:grid;gap:12px;align-content:start;flex:1}
+.door .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--surface-200);color:var(--ink)}
+.pill.c{background:var(--brand);color:var(--on-brand)}
+.pill.ai{background:var(--brand-tint);color:var(--ink)}
+.door h3{font-size:22px;line-height:1.15}
+.door p{color:var(--ink-muted);font-size:16px}
+.door .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+/* porta tancada */
+.door.locked .media{background:var(--surface-200)}
+.door.locked .verb{-webkit-text-stroke:2px var(--line)}
+.door.locked h3,.door.locked .tease{color:var(--ink-muted)}
+.lock{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.lock svg{width:18px;height:18px}
+
+/* com està fet */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.how div{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+.how b{font-family:var(--display);font-size:20px}
+.how span{color:var(--ink-muted);font-size:15px}
+
+/* tancament */
+.end{display:grid;gap:18px;padding-block:64px 40px}
+.end .row{display:flex;gap:12px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:14px}
+footer .name{font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{font-size:14px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="jt" href="https://joseptarrestoneu.com" aria-label="Josep Tarrés, inici">JT<i>.</i></a>
+    <div class="tools">
+      <button class="tog" id="easyBtn" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Lectura fàcil</button>
+      <button class="tog" id="motionBtn" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Atura les animacions</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="label">Setmana de la Discapacitat · 30 nov – 6 des 2026</div>
+      <h1>Una barrera que no veus <span>no la pots treure.</span></h1>
+      <p class="lead std">Del 30 de novembre al 6 de desembre, cada dia s'obre una porta amb una eina que treu una barrera. Les he fet jo, des del dia a dia d'una entitat social, i les pots provar gratis.</p>
+      <p class="lead lf">Cada dia d'aquesta setmana s'obre una porta. A cada porta hi ha una eina. Cada eina ajuda a treure una barrera. Les pots provar gratis.</p>
+      <div class="today" id="today" aria-live="polite"></div>
+    </div>
+
+    <section id="per-que" aria-labelledby="h-perque">
+      <div class="sec-head">
+        <div class="label">3 de desembre</div>
+        <h2 id="h-perque">Per què aquesta setmana</h2>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <div class="n">1 de cada 6</div>
+          <div class="six" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="std">persones al món viu amb una discapacitat significativa: unes 1.300 milions de persones.</p>
+          <p class="lf">De cada 6 persones del món, 1 té una discapacitat. Són moltíssimes persones.</p>
+          <div class="src">Font: OMS, 2023</div>
+        </div>
+        <div class="fact">
+          <div class="n">1992</div>
+          <p class="std">L'ONU va proclamar el 3 de desembre com a Dia Internacional de les Persones amb Discapacitat, per posar al centre els seus drets i la seva participació a la societat.</p>
+          <p class="lf">L'any 1992, l'ONU va triar el 3 de desembre. És el dia de les persones amb discapacitat. Serveix per recordar els seus drets.</p>
+          <div class="src">Font: ONU, resolució 47/3</div>
+        </div>
+      </div>
+      <p class="std" style="margin-top:28px">Una barrera no sempre és una escala. Sovint és una pantalla, un formulari o un text pensat només per a uns quants. Aquests són els principals tipus d'accessibilitat:</p>
+      <p class="lf" style="margin-top:28px">Una barrera és una cosa que no et deixa fer el que vols. Hi ha barreres de molts tipus:</p>
+      <div class="types">
+        <div><b>Física</b><span class="std">Edificis, carrers i transport que tothom pot fer servir.</span><span class="lf">Llocs on tothom pot entrar i moure's.</span></div>
+        <div><b>Digital</b><span class="std">Webs i apps que funcionen amb lector de pantalla, teclat o bon contrast.</span><span class="lf">Webs i apps que tothom pot fer servir.</span></div>
+        <div><b>Comunicativa</b><span class="std">Llengua de signes, subtítols, pictogrames i veu sintètica.</span><span class="lf">Maneres diferents de parlar i d'escoltar.</span></div>
+        <div><b>Cognitiva</b><span class="std">Informació clara: lectura fàcil, pictogrames, passos curts.</span><span class="lf">Informació fàcil d'entendre.</span></div>
+        <div><b>Actitudinal</b><span class="std">Com tractem les persones: preguntar abans d'ajudar, no donar res per suposat.</span><span class="lf">Tractar bé les persones i preguntar què necessiten.</span></div>
+      </div>
+    </section>
+
+    <section id="objectius" aria-labelledby="h-obj">
+      <div class="sec-head">
+        <div class="label">El que pretenc</div>
+        <h2 id="h-obj">Quatre objectius</h2>
+      </div>
+      <ol class="goals">
+        <li><span class="k">01</span><div><b>Fer visibles les barreres</b><span class="std">Moltes barreres no les veiem perquè no les vivim. Vull que, durant un minut, les puguis notar.</span><span class="lf">Vull que vegis les barreres que viuen altres persones.</span></div></li>
+        <li><span class="k">02</span><div><b>Demostrar que és possible</b><span class="std">Amb pocs recursos es poden fer eines útils: gratuïtes, sense instal·lar res i, sovint, sense intel·ligència artificial.</span><span class="lf">Vull ensenyar que fer eines útils és possible i no costa gaire.</span></div></li>
+        <li><span class="k">03</span><div><b>Aprendre de qui les viu</b><span class="std">Cap eina està acabada. Les persones que viuen aquestes barreres són les que millor saben com millorar-les.</span><span class="lf">Vull escoltar les persones que viuen les barreres. Elles saben com millorar les eines.</span></div></li>
+        <li><span class="k">04</span><div><b>Connectar persones i organitzacions</b><span class="std">Entitats, empreses i administració que vulguin fer tecnologia per a tothom. Parlem-ne.</span><span class="lf">Vull que entitats i empreses treballin juntes per fer tecnologia per a tothom.</span></div></li>
+      </ol>
+    </section>
+
+    <section id="calendari" aria-labelledby="h-cal">
+      <div class="sec-head">
+        <div class="label">Set dies · set portes</div>
+        <h2 id="h-cal">Cada dia s'obre una porta</h2>
+        <p class="std note">Les portes s'obren a les 00:00 de cada dia. Quan acabi la setmana, totes quedaran obertes.</p>
+        <p class="lf note">Cada dia s'obre una porta nova.</p>
+      </div>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <section id="com" aria-labelledby="h-com">
+      <div class="sec-head">
+        <div class="label">Com està fet</div>
+        <h2 id="h-com">Pensat per a tothom</h2>
+      </div>
+      <div class="how">
+        <div><b>Privat</b><span class="std">Les imatges de la càmera no surten del teu mòbil. No es guarda res en cap servidor.</span><span class="lf">Les fotos de la càmera no surten del teu mòbil.</span></div>
+        <div><b>Sense instal·lar res</b><span class="std">Totes les eines funcionen des del navegador del mòbil o de l'ordinador.</span><span class="lf">No cal instal·lar res. Funciona al mòbil i a l'ordinador.</span></div>
+        <div><b>Accessible</b><span class="std">Bon contrast, botons grans, funciona amb teclat i amb lector de pantalla, i té versió de lectura fàcil.</span><span class="lf">Lletra clara, botons grans i versió fàcil de llegir.</span></div>
+        <div><b>Obert a millores</b><span class="std">Si trobes una barrera en alguna eina, digues-m'ho i la millorarem.</span><span class="lf">Si alguna cosa no funciona, explica-m'ho.</span></div>
+      </div>
+    </section>
+
+    <div class="end">
+      <h2>Fem-ho entre tots.</h2>
+      <p class="std">Si treballes en una entitat, una escola, una empresa o l'administració i vols fer tecnologia per a tothom, parlem-ne. Cada diumenge també explico el que construeixo a la newsletter.</p>
+      <p class="lf">Si vols ajudar a fer tecnologia per a tothom, escriu-me.</p>
+      <div class="row">
+        <a class="btn" id="contact" href="https://joseptarrestoneu.com/#contact">Escriu-me</a>
+        <a class="btn ghost" href="https://joseptarrestoneu.com/#newsletter">Subscriu-te a la newsletter</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><div class="name">Josep Tarrés</div><div>Tecnologia per a persones · joseptarrestoneu.com</div></div>
+    <div class="note">#DiaDeLaDiscapacitat</div>
+  </footer>
+</div>
+
+<script>
+/* ===== Configuració: canvia aquí les adreces de cada eina i el post del dia ===== */
+const DOORS=[
+ {date:"2026-11-30",verb:"ENTÉN",title:"Simulador d'empatia",ai:"Sense IA",gif:"gifs/enten",tool:"simulador-empatia/",post:"",
+  std:"Les barreres que no vivim costen d'imaginar. El simulador et fa notar, durant un minut, com és veure, sentir, llegir o fer clic amb una discapacitat.",
+  lf:"Aquesta eina et fa sentir les barreres que viuen altres persones. Per exemple, veure malament o no sentir bé.",
+  alt:"Un mòbil sobre la paraula ENTÉN mostra el simulador: un gràfic de colors es veu com amb daltonisme i després només se'n veu un cercle, com amb glaucoma."},
+ {date:"2026-12-01",verb:"MIRA",title:"Lupa Clara",ai:"Sense IA",gif:"gifs/mira",tool:"accessibilitat-visual/",post:"",
+  std:"Amb baixa visió, la lletra petita d'un prospecte, d'un preu o d'un horari és una barrera de cada dia. La Lupa amplia fins a 8 vegades i posa el text en groc o blanc sobre negre.",
+  lf:"Aquesta eina fa la lletra petita més gran. També la posa en groc o blanc sobre negre, perquè es llegeixi millor.",
+  alt:"Un mòbil sobre la paraula MIRA mostra la Lupa Clara: l'etiqueta d'una caixa de medicament es fa gran i passa a lletres grogues sobre fons negre."},
+ {date:"2026-12-02",verb:"PARLA",title:"Parla amb el nas",ai:"Visió per ordinador, al mòbil",gif:"gifs/parla",tool:"comunicacio-augmentativa/",post:"",
+  std:"Hi ha persones que no poden parlar ni fer servir les mans. Amb aquest tauler de pictogrames, la càmera segueix el nas i tancar els ulls un moment és fer clic.",
+  lf:"Algunes persones no poden parlar ni moure les mans. Amb aquesta eina poden triar dibuixos movent el nas. L'eina diu la frase en veu alta.",
+  alt:"Un mòbil sobre la paraula PARLA mostra un tauler de pictogrames de colors on es forma la frase jo vull beure aigua."},
+ {date:"2026-12-03",verb:"ESCOLTA",title:"Signes a veu",ai:"Visió per ordinador, al mòbil",gif:"gifs/escolta",tool:"llenguatge-signes/",post:"",central:true,
+  std:"La llengua de signes és la llengua de moltes persones sordes, però poca gent l'entén. Aquesta eina llegeix els signes amb la càmera, els escriu i els diu en veu alta.",
+  lf:"Moltes persones sordes parlen amb les mans. Aquesta eina mira les mans, escriu el que diuen i ho diu en veu alta.",
+  alt:"Un mòbil sobre la paraula ESCOLTA mostra l'app Signes a veu: detecta unes mans i escriu la frase hola gràcies sí."},
+ {date:"2026-12-04",verb:"FES",title:"Rutines pas a pas",ai:"Sense IA",gif:"",tool:"",post:"",
+  std:"Fer una tasca amb molts passos pot ser difícil sense suport. Les rutines guien una activitat pas a pas, amb pictograma, foto i veu, per guanyar autonomia.",
+  lf:"Algunes tasques tenen molts passos. Aquesta eina t'explica cada pas amb un dibuix, una foto i una veu.",alt:""},
+ {date:"2026-12-05",verb:"LLEGEIX",title:"Lectura fàcil",ai:"Amb IA",gif:"",tool:"",post:"",
+  std:"Una carta del banc o un document de l'administració poden ser impossibles d'entendre. Aquesta eina converteix un text o una foto a lectura fàcil.",
+  lf:"Hi ha cartes i papers molt difícils d'entendre. Aquesta eina els escriu de manera fàcil.",alt:""},
+ {date:"2026-12-06",verb:"PENSA",title:"Reflexió final",ai:"",gif:"",tool:"",post:"",
+  std:"Què aporta un perfil tecnològic dins d'una entitat social, què he après aquesta setmana i què vull construir a partir d'ara.",
+  lf:"Què he après aquesta setmana i què vull fer a partir d'ara.",alt:""}
+];
+const TZ="Europe/Madrid";
+/* ============================================================================= */
+
+const $=id=>document.getElementById(id);
+const DAYS=["diumenge","dilluns","dimarts","dimecres","dijous","divendres","dissabte"];
+const MONTHS=["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"];
+function todayISO(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+const TEST=/(^|[?&])prova\b/.test(location.search)||location.hash==="#prova";
+const today=todayISO();
+const isOpen=d=>TEST||d.date<=today;
+function dateLabel(iso){const [y,m,d]=iso.split("-").map(Number);const dt=new Date(Date.UTC(y,m-1,d,12));return `${DAYS[dt.getUTCDay()]} ${d} de ${MONTHS[m-1]}`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let still=false;
+try{still=localStorage.getItem("acc-still")==="1"}catch(e){}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches) still=true;
+let easy=false;try{easy=localStorage.getItem("acc-easy")==="1"}catch(e){}
+
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function render(){
+  document.body.classList.toggle("easy",easy);
+  $("easyBtn").setAttribute("aria-pressed",easy);
+  $("motionBtn").setAttribute("aria-pressed",still);
+  $("cal").innerHTML=DOORS.map((d,i)=>{
+    const open=isOpen(d), n=String(i+1).padStart(2,"0");
+    const meta=`<div class="meta"><span class="label">${n} · ${esc(dateLabel(d.date))}</span>${d.central?'<span class="pill c">Dia central</span>':""}</div>`;
+    if(!open) return `<article class="door locked${d.central?" central":""}" aria-label="Porta ${n}, tancada fins ${esc(dateLabel(d.date))}">
+      <div class="media"><div class="verb" aria-hidden="true" style="--vs:min(88px,${Math.round(150/d.verb.length)}cqi)">${esc(d.verb)}</div></div>
+      <div class="body">${meta}<h3>${esc(d.verb.charAt(0)+d.verb.slice(1).toLowerCase())}…</h3>
+      <p class="lock">${LOCK}S'obre ${esc(dateLabel(d.date))}</p></div></article>`;
+    const media=d.gif
+      ? `<img src="${d.gif}.${still?"jpg":"gif"}" alt="${esc(d.alt)}" loading="lazy">${still?`<button class="play" data-play="${i}">Reprodueix l'animació</button>`:""}`
+      : `<div class="verb fill" aria-hidden="true" style="--vs:min(88px,${Math.round(150/d.verb.length)}cqi)">${esc(d.verb)}</div>`;
+    const tool=d.tool?`<a class="btn" href="${esc(d.tool)}">Prova-la</a>`:(d.verb==="PENSA"?"":`<span class="note">L'eina es publicarà aviat en aquesta pàgina.</span>`);
+    const post=d.post?`<a class="btn ghost" href="${esc(d.post)}" rel="noopener">Llegeix el post</a>`:"";
+    return `<article class="door${d.central?" central":""}" aria-labelledby="d${i}">
+      <div class="media">${media}</div>
+      <div class="body">${meta}<h3 id="d${i}"><span class="sr">${esc(d.verb)}: </span>${esc(d.title)}</h3>
+      ${d.ai?`<div><span class="pill ai">${esc(d.ai)}</span></div>`:""}
+      <p class="std">${esc(d.std)}</p><p class="lf">${esc(d.lf)}</p>
+      <div class="acts">${tool}${post}</div></div></article>`;
+  }).join("");
+  // avui
+  const first=DOORS[0].date,last=DOORS[DOORS.length-1].date;
+  let html;
+  if(today<first && !TEST){
+    const [y,m,d]=first.split("-").map(Number),[ty,tm,td]=today.split("-").map(Number);
+    const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/864e5);
+    html=`<span class="big">${days}</span><p>${days===1?"dia":"dies"} perquè s'obri la primera porta, el ${esc(dateLabel(first))}.</p>`;
+  }else if(today>last||TEST){
+    html=`<span class="big">7/7</span><p>${TEST?"Mode de prova: totes les portes estan obertes.":"La setmana ha acabat. Totes les portes estan obertes."}</p>`;
+  }else{
+    const i=DOORS.findIndex(x=>x.date===today), d=DOORS[i];
+    html=`<span class="big">${String(i+1).padStart(2,"0")}</span><p>Avui s'obre <b>${esc(d.verb)}</b>: ${esc(d.title)}.</p><a class="btn" href="#calendari">Obre la porta d'avui</a>`;
+  }
+  $("today").innerHTML=html;
+}
+$("easyBtn").onclick=()=>{easy=!easy;try{localStorage.setItem("acc-easy",easy?"1":"0")}catch(e){};render()};
+$("motionBtn").onclick=()=>{still=!still;try{localStorage.setItem("acc-still",still?"1":"0")}catch(e){};render()};
+$("cal").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const d=DOORS[+b.dataset.play];const img=b.parentElement.querySelector("img");img.src=d.gif+".gif";b.remove()});
+render();
+</script>
+</body>
+</html>
