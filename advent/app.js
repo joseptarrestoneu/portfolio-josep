@@ -65,7 +65,7 @@ const ROUTES = {
   create_profile:  a => ['POST', '/api/profile', { alias: a.p_alias, newsletter: a.p_newsletter, weekly: a.p_weekly }],
   join_weekly:     () => ['POST', '/api/weekly', { on: true }],
   subscribe:       a => ['POST', '/api/subscribe', { email: a.p_email, consent: a.p_consent, website: a.p_website }],
-  scan:            a => ['POST', '/api/scan', { code: a.p_code }],
+  scan:            a => ['POST', '/api/scan', { code: a.p_code, day: a.p_day }],
   get_question:    a => ['GET', '/api/question/' + a.p_day],
   answer_question: a => ['POST', '/api/answer', { day: a.p_day, choice: a.p_choice }],
   open_day:        a => ['POST', '/api/open', { day: a.p_day }],
@@ -97,12 +97,13 @@ async function refresh() {
     catch (e) { S.raw = localDays(); S.today = Math.min(24, Math.max(0, S.raw)); }
     // El servidor només dona el contingut dels dies oberts: si s'ha obert un dia nou, el tornem a demanar.
     if (CONTENT.some(x => x.day <= S.today && x.name === undefined)) await loadStages(true);
-    S.session = false; S.profile = null; S.progress = {}; S.answers = {}; S.scans = [];
+    S.session = false; S.profile = null; S.progress = {}; S.answers = {}; S.scans = []; S.preview = false;
     try {
       const st = await call('get_state');
       S.session = true;
       S.profile = (st && st.profile) || null;
       S.scans = (st && st.scans) || [];
+      S.preview = !!(st && st.preview);
       ((st && st.progress) || []).forEach(p => { S.progress[p.day] = p; });
       ((st && st.answers) || []).forEach(a => { S.answers[a.day] = a; });
     } catch (e) { if (e.message !== 'not_authenticated') toast(errText(e)); }
@@ -168,6 +169,7 @@ function renderAuth() {
   if (S.profile) {
     const hi = mk('span'); hi.append('Hola, ', mk('b', '', S.profile.alias));
     me.appendChild(hi);
+    if (S.preview) me.appendChild(mk('span', 'chip', 'Mode prova: veus tots els dies oberts'));
   } else {
     me.appendChild(mk('span', '', 'Has entrat, però falta triar l’àlies.'));
     const f = mk('button', 'btn pri sm', 'Acaba l’alta'); f.type = 'button'; f.addEventListener('click', showOnboarding);
@@ -420,8 +422,8 @@ function renderScan(x) {
 }
 async function doScan(code) {
   try {
-    const r = await call('scan', { p_code: code });
-    S.scans.push({ day: S.raw, name: r.name, kind: r.kind, tier: r.tier, points: r.points, at: new Date().toISOString() });
+    const r = await call('scan', { p_code: code, p_day: current || undefined }); // el dia només el fa servir el mode prova
+    S.scans.push({ day: r.day || S.raw, name: r.name, kind: r.kind, tier: r.tier, points: r.points, at: new Date().toISOString() });
     try { S.lb = await call('get_leaderboard', { p_limit: 50 }); } catch (e) { /* ok */ }
     renderAll(); updateScanCount();
     let m = 'Pujada ' + r.today.scans + ' d’avui · ' + r.today.points + '/' + r.cap + ' punts d’escaneig.';
@@ -570,7 +572,8 @@ document.addEventListener('keydown', e => {
 /* ---------- inici ---------- */
 async function loadStages(fresh) {
   try {
-    const r = await fetch(API + '/api/stages', fresh ? { cache: 'no-store' } : undefined);
+    // Amb la galeta: el servidor sap qui ets i, en mode prova, et dona totes les etapes.
+    const r = await fetch(API + '/api/stages', fresh ? { credentials: 'include', cache: 'no-store' } : { credentials: 'include' });
     CONTENT = await r.json();
   } catch (e) { toast('No s’ha pogut carregar el contingut. Torna-ho a provar d’aquí a un moment.'); }
 }
