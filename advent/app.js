@@ -88,6 +88,8 @@ async function refresh() {
   try {
     try { const t = await call('get_today'); S.raw = t.raw; S.today = t.day; S.start = t.start; }
     catch (e) { S.raw = localDays(); S.today = Math.min(24, Math.max(0, S.raw)); }
+    // El servidor només dona el contingut dels dies oberts: si s'ha obert un dia nou, el tornem a demanar.
+    if (CONTENT.some(x => x.day <= S.today && x.name === undefined)) await loadStages(true);
     S.session = false; S.profile = null; S.progress = {}; S.answers = {};
     try {
       const st = await call('get_state');
@@ -453,11 +455,14 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- inici ---------- */
-async function init() {
+async function loadStages(fresh) {
   try {
-    const r = await fetch(API + '/api/stages');
+    const r = await fetch(API + '/api/stages', fresh ? { cache: 'no-store' } : undefined);
     CONTENT = await r.json();
   } catch (e) { toast('No s’ha pogut carregar el contingut. Torna-ho a provar d’aquí a un moment.'); }
+}
+async function init() {
+  await loadStages();
   if (googleClientId) startGoogle();
   await refresh();
 }
