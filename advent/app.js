@@ -449,6 +449,92 @@ $('p-code-form').addEventListener('submit', async e => {
   $('p-code-go').disabled = true; await resumePending(); $('p-code-go').disabled = false;
 });
 
+/* ---------- lector de QR amb la càmera ---------- */
+// Treu el codi d'un QR (l'adreça amb ?c=CODI) o d'un text que ja sigui el codi. Si no s'hi assembla, null.
+function extractCode(text) {
+  const s = String(text || '').trim();
+  let c = s;
+  try { c = new URL(s).searchParams.get('c') || ''; } catch (e) { /* no és una adreça: potser és el codi tot sol */ }
+  c = String(c).toUpperCase().replace(/[\s-]/g, '');
+  return /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{6}$/.test(c) ? c : null;
+}
+let camStream = null, camTimer = null;
+function loadJsQR() {
+  if (window.jsQR) return Promise.resolve(window.jsQR);
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/jsQR.js'; s.onload = () => (window.jsQR ? ok(window.jsQR) : ko(new Error('jsqr'))); s.onerror = () => ko(new Error('jsqr'));
+    document.head.appendChild(s);
+  });
+}
+// Dóna una funció async (vídeo) → text del QR o null: el lector del navegador si n'hi ha, i si no la llibreria jsQR.
+async function makeDetector() {
+  if (window.BarcodeDetector) {
+    try {
+      const fmts = await window.BarcodeDetector.getSupportedFormats();
+      if (fmts.includes('qr_code')) {
+        const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+        return async v => { const r = await det.detect(v); return r && r[0] ? r[0].rawValue : null; };
+      }
+    } catch (e) { /* passem a jsQR */ }
+  }
+  const jsQR = await loadJsQR();
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  return async v => {
+    const w = v.videoWidth, h = v.videoHeight;
+    if (!w || !h) return null;
+    const k = Math.min(1, 640 / Math.max(w, h));
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cx.drawImage(v, 0, 0, cv.width, cv.height);
+    const img = cx.getImageData(0, 0, cv.width, cv.height);
+    const r = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+    return r ? r.data : null;
+  };
+}
+function closeCamera() {
+  clearTimeout(camTimer); camTimer = null;
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  const v = $('cam-v'); try { v.pause(); } catch (e) { /* ok */ } v.srcObject = null;
+  $('cam').classList.remove('on'); $('cam').setAttribute('aria-hidden', 'true');
+}
+async function openCamera() {
+  const msg = $('cam-msg');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showScan('La càmera no està disponible', 'Aquest navegador no pot obrir la càmera des de la pàgina (passa en alguns navegadors integrats, com el d’Instagram). Escaneja el QR amb l’aplicació de càmera del mòbil, o escriu el codi que hi ha sota el QR.', false);
+    return;
+  }
+  msg.textContent = 'Obrint la càmera…';
+  $('cam').classList.add('on'); $('cam').setAttribute('aria-hidden', 'false');
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const detect = await makeDetector();
+    if (!camStream) return; // l'han tancat mentre s'obria
+    const v = $('cam-v'); v.srcObject = camStream;
+    try { await v.play(); } catch (e) { /* alguns navegadors ja l'engeguen sols */ }
+    msg.textContent = 'Apunta la càmera al QR del cartell. Es llegeix sol.';
+    let busy = false;
+    const tick = async () => {
+      if (!camStream) return;
+      if (!busy && v.readyState >= 2) {
+        busy = true;
+        try {
+          const code = extractCode(await detect(v));
+          if (code) { closeCamera(); pend.set(code); await resumePending(); return; }
+        } catch (e) { /* un fotograma que no es pot llegir: seguim */ }
+        busy = false;
+      }
+      camTimer = setTimeout(tick, 200);
+    };
+    tick();
+  } catch (e) {
+    closeCamera();
+    const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    showScan(denied ? 'Cal permís per a la càmera' : 'No s’ha pogut obrir la càmera', denied ? 'Has denegat l’accés a la càmera. Pots donar-lo des de la configuració del navegador, escanejar el QR amb l’aplicació de càmera del mòbil, o escriure el codi que hi ha sota el QR.' : 'Escaneja el QR amb l’aplicació de càmera del mòbil, o escriu el codi que hi ha sota el QR.', false);
+  }
+}
+$('p-cam').addEventListener('click', openCamera);
+$('cam-x').addEventListener('click', closeCamera);
+
 /* ---------- targeta del dia ---------- */
 function updateDoneBtn() {
   const b = $('b-done'), done = !!(S.progress[current] && S.progress[current].done);
@@ -566,7 +652,7 @@ $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) clo
 $('ob').addEventListener('click', e => { if (e.target === $('ob')) hideOnboarding(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if ($('sc').classList.contains('on')) hideScan(); else if ($('ob').classList.contains('on')) hideOnboarding(); else if (current) closePanel();
+  if ($('cam').classList.contains('on')) closeCamera(); else if ($('sc').classList.contains('on')) hideScan(); else if ($('ob').classList.contains('on')) hideOnboarding(); else if (current) closePanel();
 });
 
 /* ---------- inici ---------- */
@@ -590,5 +676,5 @@ async function init() {
   await resumePending();
 }
 init();
-window.__advent = { S: S, refresh: refresh };
+window.__advent = { S: S, refresh: refresh, extractCode: extractCode };
 })();

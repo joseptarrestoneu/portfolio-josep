@@ -205,6 +205,8 @@ footer a{color:inherit}
 .code-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .code-form input{flex:1 1 140px;min-width:0;max-width:220px;font:700 1rem 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .scan-n{margin:0 0 4px!important;font-weight:600}
+.cam-btn{margin:8px 0 0}
+.cam-v{display:block;width:100%;max-height:60vh;margin:12px 0 4px;border-radius:10px;background:#000;object-fit:cover}
 .opts{display:grid;gap:10px;margin-top:10px}
 .opt{text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:baseline}
 .opt:hover:not(:disabled){border-color:var(--ink)}
@@ -321,11 +323,12 @@ footer a{margin-right:4px}
     <div class="sec" id="p-scan" hidden>
       <h3 id="p-scan-h">Codis QR d'avui</h3>
       <p class="scan-n" id="p-scan-n"></p>
+      <button class="btn pri cam-btn" type="button" id="p-cam">Escaneja amb la càmera</button>
       <form class="code-form" id="p-code-form" novalidate>
         <input id="p-code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2QX" aria-label="Codi escrit sota el QR">
         <button class="btn" type="submit" id="p-code-go">Valida el codi</button>
       </form>
-      <p class="hint">Escaneja el QR amb la càmera del mòbil, o escriu aquí el codi que hi ha sota el QR. <a href="ports.html" id="p-ports-link">Llista de ports d'Osona</a></p>
+      <p class="hint">Escaneja el QR amb el botó, amb la càmera del mòbil, o escriu aquí el codi que hi ha sota el QR. <a href="ports.html" id="p-ports-link">Llista de ports d'Osona</a></p>
     </div>
     <div class="sec"><h3>Pregunta del dia</h3><p class="big" id="pq-q"></p><div class="opts" id="pq-opts"></div><div id="pq-fb" aria-live="polite"></div></div>
     <div class="actions">
@@ -354,6 +357,14 @@ footer a{margin-right:4px}
     </div>
   </form>
 </div>
+<div class="overlay" id="cam" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cam-title">
+    <h2 id="cam-title" tabindex="-1">Escaneja el QR</h2>
+    <video class="cam-v" id="cam-v" playsinline muted autoplay></video>
+    <p class="hint" id="cam-msg">Apunta la càmera al QR del cartell. Es llegeix sol.</p>
+    <div class="actions"><button class="btn" id="cam-x" type="button">Tanca</button></div>
+  </div>
+</div>
 <div class="overlay" id="sc" aria-hidden="true">
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sc-title">
     <h2 id="sc-title" tabindex="-1"></h2>
@@ -365,6 +376,6 @@ footer a{margin-right:4px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261129b"></script>
+<script src="app.js?v=20261129c"></script>
 </body>
 </html>
