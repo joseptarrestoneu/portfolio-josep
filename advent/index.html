@@ -196,6 +196,15 @@ footer a{color:inherit}
 .hint{font-size:.8rem;color:var(--sub);margin:6px 0 0}
 .err{border-left:3px solid var(--ink);padding:6px 10px;margin:12px 0 0;font-size:.88rem}
 .banner{border:1.5px dashed var(--ink);border-radius:8px;padding:12px 14px;margin:0 0 22px;font-size:.9rem}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.lv button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--sub)}
+.lv button:hover{border-color:var(--ink);color:var(--ink)}
+.lv button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lv-meta{margin:0 0 4px!important;font-size:.8rem;color:var(--sub);letter-spacing:.04em;text-transform:uppercase}
+.rule{margin:10px 0 0!important;font-size:.82rem;color:var(--sub);line-height:1.4}
+.code-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.code-form input{flex:1 1 140px;min-width:0;max-width:220px;font:700 1rem 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.scan-n{margin:0 0 4px!important;font-weight:600}
 .opts{display:grid;gap:10px;margin-top:10px}
 .opt{text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:baseline}
 .opt:hover:not(:disabled){border-color:var(--ink)}
@@ -265,7 +274,7 @@ footer a{margin-right:4px}
 
   <section class="rank" aria-labelledby="rk-h">
     <h2 id="rk-h">Classificació</h2>
-    <p class="note">Cada pregunta val 100 punts si l'encertes a la primera. Si hi ha empat, passa davant qui ha arribat abans. Més detalls a les <a href="bases.html">bases</a>.</p>
+    <p class="note">Cada pregunta val 100 punts si l'encertes a la primera, i els QR dels ports i de les escales n'afegeixen més (fins a 100 al dia). Si hi ha empat, passa davant qui ha arribat abans. Més detalls a les <a href="bases.html">bases</a> i a la <a href="ports.html">llista de ports</a>.</p>
     <div class="tablewrap"><table id="rank-table"><thead><tr><th>#</th><th>Jugador</th><th>Punts</th><th>Encerts</th></tr></thead><tbody id="rank"></tbody></table></div>
   </section>
 
@@ -286,7 +295,7 @@ footer a{margin-right:4px}
             </form>
     </div>
     <span class="sig">Pedalem.</span>
-    <span><a href="privacitat.html">Privacitat</a> · <a href="bases.html">Bases del sorteig</a></span>
+    <span><a href="ports.html">Ports d'Osona</a> · <a href="privacitat.html">Privacitat</a> · <a href="bases.html">Bases del sorteig</a></span>
   </footer>
 </div>
 
@@ -302,7 +311,22 @@ footer a{margin-right:4px}
     <div class="chips"><span class="chip" id="p-type"></span><span>Dificultat <span class="dif" id="p-dif"></span></span></div>
     <div class="sec"><h3>Curiositat de l'etapa</h3><p id="p-cur"></p></div>
     <div class="sec"><h3>El que ningú t'explica…</h3><p class="big" id="p-tip-t"></p><p id="p-tip"></p></div>
-    <div class="sec"><h3>Repte del dia</h3><p id="p-rep"></p></div>
+    <div class="sec">
+      <h3>Repte del dia</h3>
+      <div class="lv" id="p-lv" role="group" aria-label="Nivell del repte"></div>
+      <p class="lv-meta" id="p-rep-meta" hidden></p>
+      <p id="p-rep"></p>
+      <p class="rule" id="p-rep-note" hidden></p>
+    </div>
+    <div class="sec" id="p-scan" hidden>
+      <h3 id="p-scan-h">Codis QR d'avui</h3>
+      <p class="scan-n" id="p-scan-n"></p>
+      <form class="code-form" id="p-code-form" novalidate>
+        <input id="p-code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2QX" aria-label="Codi escrit sota el QR">
+        <button class="btn" type="submit" id="p-code-go">Valida el codi</button>
+      </form>
+      <p class="hint">Escaneja el QR amb la càmera del mòbil, o escriu aquí el codi que hi ha sota el QR. <a href="ports.html" id="p-ports-link">Llista de ports d'Osona</a></p>
+    </div>
     <div class="sec"><h3>Pregunta del dia</h3><p class="big" id="pq-q"></p><div class="opts" id="pq-opts"></div><div id="pq-fb" aria-live="polite"></div></div>
     <div class="actions">
       <button class="btn pri" id="b-done"></button>
@@ -330,9 +354,17 @@ footer a{margin-right:4px}
     </div>
   </form>
 </div>
+<div class="overlay" id="sc" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <h2 id="sc-title" tabindex="-1"></h2>
+    <p id="sc-msg"></p>
+    <div id="sc-slot"></div>
+    <div class="actions"><button class="btn pri" id="sc-ok" type="button">D'acord</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261107j"></script>
+<script src="app.js?v=20261129a"></script>
 </body>
 </html>

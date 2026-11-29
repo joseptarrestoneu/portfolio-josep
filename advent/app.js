@@ -16,7 +16,9 @@ const gQueue = [];
 
 let CONTENT = [];
 const CUR_LOCKED = 'Respon la pregunta d’aquesta etapa i descobriràs la curiositat que la completa.';
-const S = { raw: 0, today: 0, start: '2026-12-01', session: null, profile: null, progress: {}, answers: {}, lb: { rows: [], me: null } };
+const S = { raw: 0, today: 0, start: '2026-12-01', session: null, profile: null, progress: {}, answers: {}, scans: [], lb: { rows: [], me: null } };
+// Regles dels QR. Són les de l'API (/api/ports); aquests valors només es fan servir si l'API no respon.
+let RULES = { tierPoints: { suau: 10, mitja: 20, dur: 30 }, stairsPoints: 5, dayCap: 100, gapMinutes: 10 };
 let current = null, lastFocus = null, toastTimer = null, refreshing = false, again = false;
 
 /* ---------- utilitats ---------- */
@@ -45,6 +47,10 @@ const ERRORS = {
   consent_required: 'Cal acceptar la newsletter i la política de privacitat.',
   weekly_disabled: 'La newsletter setmanal encara no està activa.',
   mail_failed: 'No hem pogut enviar el correu de confirmació. Prova-ho d’aquí a un moment.',
+  bad_code: 'Aquest codi no té un format vàlid: són 6 lletres i números.',
+  unknown_code: 'Aquest codi no existeix. Revisa que l’hagis escrit bé.',
+  code_disabled: 'Aquest punt està desactivat temporalment (per neu o gel). Tria’n un altre.',
+  too_soon: 'Massa aviat: cal esperar uns minuts entre dos escanejos.',
   forbidden: 'Petició no permesa.'
 };
 function errText(e) {
@@ -59,6 +65,7 @@ const ROUTES = {
   create_profile:  a => ['POST', '/api/profile', { alias: a.p_alias, newsletter: a.p_newsletter, weekly: a.p_weekly }],
   join_weekly:     () => ['POST', '/api/weekly', { on: true }],
   subscribe:       a => ['POST', '/api/subscribe', { email: a.p_email, consent: a.p_consent, website: a.p_website }],
+  scan:            a => ['POST', '/api/scan', { code: a.p_code }],
   get_question:    a => ['GET', '/api/question/' + a.p_day],
   answer_question: a => ['POST', '/api/answer', { day: a.p_day, choice: a.p_choice }],
   open_day:        a => ['POST', '/api/open', { day: a.p_day }],
@@ -72,7 +79,7 @@ async function call(name, args) {
   } catch (e) { throw new Error('network'); }
   let data = null;
   try { data = await res.json(); } catch (e) { /* sense cos */ }
-  if (!res.ok) throw new Error((data && data.error) || 'server');
+  if (!res.ok) { const err = new Error((data && data.error) || 'server'); err.data = data; throw err; }
   return data;
 }
 function localDays() {
@@ -90,11 +97,12 @@ async function refresh() {
     catch (e) { S.raw = localDays(); S.today = Math.min(24, Math.max(0, S.raw)); }
     // El servidor només dona el contingut dels dies oberts: si s'ha obert un dia nou, el tornem a demanar.
     if (CONTENT.some(x => x.day <= S.today && x.name === undefined)) await loadStages(true);
-    S.session = false; S.profile = null; S.progress = {}; S.answers = {};
+    S.session = false; S.profile = null; S.progress = {}; S.answers = {}; S.scans = [];
     try {
       const st = await call('get_state');
       S.session = true;
       S.profile = (st && st.profile) || null;
+      S.scans = (st && st.scans) || [];
       ((st && st.progress) || []).forEach(p => { S.progress[p.day] = p; });
       ((st && st.answers) || []).forEach(a => { S.answers[a.day] = a; });
     } catch (e) { if (e.message !== 'not_authenticated') toast(errText(e)); }
@@ -123,7 +131,8 @@ async function onCredential(resp) {
     const r = await fetch(API + '/api/auth/google', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: resp.credential }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || 'server'); }
     await refresh();
-    if (current) { updateDoneBtn(); loadQuiz(current); }
+    if (current) { updateDoneBtn(); loadQuiz(current); updateScanCount(); }
+    await resumePending();
   } catch (e) { toast(errText(e)); }
 }
 function startGoogle() {
@@ -176,7 +185,7 @@ function showOnboarding() {
   $('ob-alias').focus();
 }
 function hideOnboarding() { $('ob').classList.remove('on'); $('ob').setAttribute('aria-hidden', 'true'); }
-$('ob-cancel').addEventListener('click', hideOnboarding);
+$('ob-cancel').addEventListener('click', () => { pend.clear(); hideOnboarding(); });
 $('ob-form').addEventListener('submit', async e => {
   e.preventDefault();
   const err = $('ob-err'), alias = $('ob-alias').value.trim();
@@ -188,7 +197,8 @@ $('ob-form').addEventListener('submit', async e => {
     await call('create_profile', { p_alias: alias, p_newsletter: $('ob-news').checked, p_weekly: $('ob-weekly').checked });
     hideOnboarding(); toast('Perfil creat. Som-hi!');
     await refresh();
-    if (current) loadQuiz(current);
+    if (current) { loadQuiz(current); updateScanCount(); }
+    await resumePending();
   } catch (ex) { fail(errText(ex)); }
   $('ob-go').disabled = false;
 });
@@ -215,7 +225,8 @@ bindWeekly('wf');
 
 /* ---------- pintat ---------- */
 function bestRun() { let b = 0, r = 0; for (let d = 1; d <= 24; d++) { if (S.progress[d] && S.progress[d].done) { r++; if (r > b) b = r; } else r = 0; } return b; }
-function points() { let p = 0; Object.keys(S.answers).forEach(k => { p += S.answers[k].points; }); return p; }
+function scanPoints() { return S.scans.reduce((s, x) => s + x.points, 0); }
+function points() { let p = scanPoints(); Object.keys(S.answers).forEach(k => { p += S.answers[k].points; }); return p; }
 
 function renderStatus() {
   let t;
@@ -266,7 +277,7 @@ function renderStats() {
   Object.keys(S.progress).forEach(k => { o++; if (S.progress[k].done) f++; });
   $('s-open').textContent = o; $('s-done').textContent = f; $('s-run').textContent = bestRun();
   const p = points();
-  $('s-pts').textContent = p; $('s-lvl').textContent = S.session ? levelFor(p) : 'punts del quiz';
+  $('s-pts').textContent = p; $('s-lvl').textContent = S.session ? levelFor(p) : 'punts';
 }
 function renderBars() {
   const bars = $('bars'), ticks = $('ticks'); bars.innerHTML = ''; ticks.innerHTML = '';
@@ -335,6 +346,107 @@ $('wf-join').addEventListener('click', async () => {
 });
 function renderAll() { renderAuth(); renderStatus(); renderStats(); renderBars(); renderGrid(); renderRank(); renderJoin(); }
 
+/* ---------- nivells del repte ---------- */
+const CH_LEVELS = [['inicial', 'Inicial'], ['mitja', 'Mitjà'], ['avancat', 'Avançat']];
+const store = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sense emmagatzematge: no passa res */ } }
+};
+const isLevel = k => CH_LEVELS.some(l => l[0] === k);
+function levelMap() { try { return JSON.parse(store.get('vn_levels') || '{}') || {}; } catch (e) { return {}; } }
+// El nivell es tria cada dia i es recorda en aquest navegador; per defecte, l'últim que s'ha triat (o l'inicial).
+function getLevel(d) { const m = levelMap(), last = store.get('vn_level_last'); return isLevel(m[d]) ? m[d] : (isLevel(last) ? last : 'inicial'); }
+function setLevel(d, k) { const m = levelMap(); m[d] = k; store.set('vn_levels', JSON.stringify(m)); store.set('vn_level_last', k); }
+function levelText(x, k) { const c = x.challenges && x.challenges[k]; return c ? c.text : (x.challenge || ''); }
+function levelLabel(k) { const l = CH_LEVELS.find(v => v[0] === k); return l ? l[1] : ''; }
+function ruleText(x) {
+  const R = RULES, t = R.tierPoints;
+  if (x.kind === 'ports') return 'Cada pujada escanejada suma punts segons el port: suau ' + t.suau + ', mitjà ' + t.mitja + ', dur ' + t.dur + ' (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Tria els ports a la llista. Adapta l’esforç a com et trobes i a les condicions (fred, llum, gel); si un port no és practicable, tria’n un altre.';
+  if (x.kind === 'escales') return 'Cada pujada escanejada a les escales de Torelló suma ' + R.stairsPoints + ' punts (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant. Seguretat: calçat de carrer o esportiu (mai calapeus), mà a la barana, atenció amb el mullat i el gel, i atura’t si notes mareig o dolor.';
+  return '';
+}
+function renderChallenge(x) {
+  const lv = $('p-lv'), d = current, has = !!(x.challenges && x.challenges.inicial), sel = getLevel(d);
+  lv.innerHTML = ''; lv.hidden = !has;
+  if (has) CH_LEVELS.forEach(([k, label]) => {
+    const b = mk('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', String(k === sel));
+    b.addEventListener('click', () => { setLevel(d, k); renderChallenge(x); });
+    lv.appendChild(b);
+  });
+  const c = has ? x.challenges[sel] : null;
+  $('p-rep-meta').hidden = !(c && c.meta); $('p-rep-meta').textContent = c && c.meta ? c.meta : '';
+  $('p-rep').textContent = has ? c.text : (x.challenge || '');
+  const note = ruleText(x); $('p-rep-note').hidden = !note; $('p-rep-note').textContent = note;
+}
+
+/* ---------- escaneig de QR (ports i escales) ---------- */
+// El QR obre aquesta pàgina amb ?c=CODI. Si encara no hi ha sessió, el codi es guarda fins que la persona entri.
+let pendingMem = null;
+const pend = {
+  get() { try { return window.sessionStorage.getItem('vn_code') || pendingMem; } catch (e) { return pendingMem; } },
+  set(c) { pendingMem = c; try { window.sessionStorage.setItem('vn_code', c); } catch (e) { /* queda a la memòria */ } },
+  clear() { pendingMem = null; try { window.sessionStorage.removeItem('vn_code'); } catch (e) { /* ok */ } }
+};
+function showScan(title, msg, withLogin) {
+  $('sc-title').textContent = title; $('sc-msg').textContent = msg;
+  const slot = $('sc-slot'); slot.innerHTML = '';
+  if (withLogin) { const g = mk('div'); slot.appendChild(g); gbutton(g); }
+  $('sc').classList.add('on'); $('sc').setAttribute('aria-hidden', 'false'); $('sc-title').focus();
+}
+function hideScan() { $('sc').classList.remove('on'); $('sc').setAttribute('aria-hidden', 'true'); }
+$('sc-ok').addEventListener('click', hideScan);
+function scanError(e) {
+  const d = (e && e.data) || {}, m = (e && e.message) || '';
+  if (m === 'out_of_window') {
+    const days = (d.days || []).map(shortDate).join(', ');
+    return d.kind === 'escales' ? 'Les escales només puntuen els dimecres d’escales (' + days + ').' : 'Els ports només puntuen dissabte i diumenge (' + days + ').';
+  }
+  if (m === 'too_soon') { const w = Math.max(1, Number(d.wait) || 0), mn = Math.floor(w / 60); return 'Massa aviat: espera ' + (mn ? mn + ' min ' : '') + (w % 60) + ' s abans del següent escaneig.'; }
+  return errText(e);
+}
+function updateScanCount() {
+  if (!current) return;
+  const el = $('p-scan-n'), mine = S.scans.filter(s => s.day === current);
+  if (!S.session) { el.textContent = 'Entra amb Google per guardar els escanejos i sumar punts.'; return; }
+  const pts = mine.reduce((a, s) => a + s.points, 0);
+  el.textContent = mine.length ? 'Escanejos d’aquesta etapa: ' + mine.length + ' · ' + pts + '/' + RULES.dayCap + ' punts' : 'Encara no has escanejat cap codi en aquesta etapa.';
+}
+function renderScan(x) {
+  const on = x.kind === 'ports' || x.kind === 'escales';
+  $('p-scan').hidden = !on;
+  if (!on) return;
+  $('p-scan-h').textContent = x.kind === 'ports' ? 'QR del cim' : 'QR de les escales';
+  updateScanCount();
+}
+async function doScan(code) {
+  try {
+    const r = await call('scan', { p_code: code });
+    S.scans.push({ day: S.raw, name: r.name, kind: r.kind, tier: r.tier, points: r.points, at: new Date().toISOString() });
+    try { S.lb = await call('get_leaderboard', { p_limit: 50 }); } catch (e) { /* ok */ }
+    renderAll(); updateScanCount();
+    let m = 'Pujada ' + r.today.scans + ' d’avui · ' + r.today.points + '/' + r.cap + ' punts d’escaneig.';
+    if (r.capped && r.points === 0) m = 'Has arribat al tope de ' + r.cap + ' punts d’escaneig d’avui. L’escaneig queda guardat, però ja no suma.';
+    else if (r.capped) m += ' Has arribat al tope d’avui.';
+    showScan(r.points > 0 ? '+' + r.points + ' punts · ' + r.name : r.name, m, false);
+  } catch (e) { showScan('No s’ha pogut validar', scanError(e), false); }
+}
+// Valida el codi pendent (del QR o escrit a mà) si ja hi ha sessió i perfil; si no, demana entrar o acabar l'alta.
+async function resumePending() {
+  const code = pend.get();
+  if (!code || S.session === null) return;
+  if (!S.session) { showScan('Entra per sumar els punts', 'Has escanejat un QR. Entra amb Google i el validem a l’instant.', true); return; }
+  if (!S.profile) { hideScan(); showOnboarding(); return; }
+  pend.clear(); await doScan(code);
+}
+$('p-code-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('p-code').value.trim();
+  if (!v) return;
+  $('p-code').value = '';
+  pend.set(v);
+  $('p-code-go').disabled = true; await resumePending(); $('p-code-go').disabled = false;
+});
+
 /* ---------- targeta del dia ---------- */
 function updateDoneBtn() {
   const b = $('b-done'), done = !!(S.progress[current] && S.progress[current].done);
@@ -352,7 +464,8 @@ async function openDay(d) {
   $('p-cur').textContent = CUR_LOCKED;
   $('p-tip-t').textContent = x.tip_title;
   $('p-tip').textContent = x.tip;
-  $('p-rep').textContent = x.challenge;
+  renderChallenge(x);
+  renderScan(x);
   $('copybox').classList.remove('on');
   updateDoneBtn();
   $('overlay').classList.add('on'); $('overlay').setAttribute('aria-hidden', 'false');
@@ -439,9 +552,9 @@ $('b-done').addEventListener('click', async () => {
   } catch (e) { toast(errText(e)); }
 });
 $('b-copy').addEventListener('click', () => {
-  const x = CONTENT[current - 1], box = $('copybox');
+  const x = CONTENT[current - 1], box = $('copybox'), lvl = getLevel(current);
   const txt = '🪝 ' + x.tip_title + '\n\n💡 Etapa ' + current + ' de la Volta a Nadal: ' + x.name + '.\n' + x.tip +
-    "\n\nRepte d'avui: " + x.challenge + "\n\n📣 Guarda-ho i digue'm com t'ha anat als comentaris. Som-hi!\n\n#VoltaANadal";
+    "\n\nRepte d'avui" + (x.challenges ? ' (nivell ' + levelLabel(lvl).toLowerCase() + ')' : '') + ': ' + levelText(x, lvl) + "\n\n📣 Guarda-ho i digue'm com t'ha anat als comentaris. Som-hi!\n\n#VoltaANadal #magradaestrujarme";
   box.value = txt;
   const manual = () => { box.classList.add('on'); box.focus(); box.select(); toast('Selecciona el text i copia’l.'); };
   try { navigator.clipboard.writeText(txt).then(() => toast('Text copiat. Ja el pots enganxar a Instagram.'), manual); } catch (e) { manual(); }
@@ -451,7 +564,7 @@ $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) clo
 $('ob').addEventListener('click', e => { if (e.target === $('ob')) hideOnboarding(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if ($('ob').classList.contains('on')) hideOnboarding(); else if (current) closePanel();
+  if ($('sc').classList.contains('on')) hideScan(); else if ($('ob').classList.contains('on')) hideOnboarding(); else if (current) closePanel();
 });
 
 /* ---------- inici ---------- */
@@ -461,10 +574,17 @@ async function loadStages(fresh) {
     CONTENT = await r.json();
   } catch (e) { toast('No s’ha pogut carregar el contingut. Torna-ho a provar d’aquí a un moment.'); }
 }
+async function loadRules() {
+  try { const r = await fetch(API + '/api/ports'); const j = await r.json(); if (j && j.rules) RULES = j.rules; } catch (e) { /* es queden els valors per defecte */ }
+}
 async function init() {
-  await loadStages();
+  // El QR d'un port o de les escales obre aquesta pàgina amb ?c=CODI: el guardem i netegem l'adreça.
+  const qc = new URLSearchParams(location.search).get('c');
+  if (qc) { pend.set(qc); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ok */ } }
+  await Promise.all([loadStages(), loadRules()]);
   if (googleClientId) startGoogle();
   await refresh();
+  await resumePending();
 }
 init();
 window.__advent = { S: S, refresh: refresh };

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports d'Osona · Volta a Nadal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFA; --card:#FFFFFF; --ink:#111315; --sub:#5B616B; --mute:#8A8F98; --line:#D9DCE1;
+  --accent:#2D6CDF; --on-accent:#FFFFFF;
+  --font-d:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111315; --card:#181B1E; --ink:#FAFAFA; --sub:#A3A8B0; --mute:#8A8F98; --line:#2B3036;
+    --accent:#5B8FEF; --on-accent:#0C0E10; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:var(--font-d);font-weight:700;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1;letter-spacing:-.03em;margin:14px 0 14px}
+h2{font-family:var(--font-d);font-size:1.25rem;letter-spacing:-.01em;margin:34px 0 8px}
+.lede{color:var(--sub);max-width:60ch;margin:0 0 18px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 18px;margin:0 0 14px}
+.box p{margin:0 0 6px;font-size:.95rem}
+.box p:last-child{margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.filters button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600;color:var(--sub)}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ul{list-style:none;margin:0;padding:0}
+li.port{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+li.port b{font-weight:600}
+li.off{color:var(--mute)}
+li.off b{text-decoration:line-through}
+.chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.8rem;color:var(--sub);white-space:nowrap}
+.chip.dur{border-color:var(--ink);color:var(--ink);font-weight:600}
+.chip.mitja{border-color:var(--accent);color:var(--accent);font-weight:600}
+.off-t{font-size:.8rem;margin-left:8px}
+.msg{color:var(--sub)}
+.small{font-size:.85rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← Tornar al calendari</a></p>
+  <h1>Ports d'Osona</h1>
+  <p class="lede">Els caps de setmana de port (5-6, 12-13 i 19-20 de desembre) els reptes es compten en pujades. Tria els ports que vulguis d'aquesta llista, segons el nivell que demani el repte del dia. Al cim de cada port, al cartell, hi trobaràs un QR: escaneja'l amb la càmera del mòbil i entra amb Google per sumar punts.</p>
+
+  <div class="box" id="rules">
+    <p><b>Punts per pujada escanejada.</b> <span id="r-pts">Suau 10 · mitjà 20 · dur 30.</span></p>
+    <p id="r-cap">Màxim 100 punts d'escaneig al dia, amb 10 minuts entre escanejos. Només puntuen els dissabtes i diumenges de port.</p>
+    <p class="small">Els QR no es veuen aquí: són als cartells dels ports. Si no tens cobertura al cim, apunta el codi que hi ha sota el QR i escriu-lo després al calendari.</p>
+  </div>
+
+  <div class="box">
+    <p><b>Seguretat.</b> Al desembre pot haver-hi gel, neu, fred i poca llum. Adapta l'esforç a com et trobes i a les condicions, baixa amb prudència i no facis res que et posi en risc. Si un port no és practicable, tria'n un altre. Si en desactivem algun per neu o gel, apareixerà marcat aquí. Respecta els cartells i no els moguis.</p>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filtra per nivell"></div>
+  <ul id="list" aria-live="polite"><li class="msg">Carregant els ports…</li></ul>
+
+  <h2>Escales de Torelló</h2>
+  <p class="small" id="stairs-intro">Els dimecres d'escales (2, 9, 16 i 23 de desembre) cada pujada escanejada a les escales suma punts. Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant.</p>
+  <ul id="stairs"></ul>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = String((window.ADVENT_CONFIG || {}).API_URL || '').replace(/\/$/, '');
+  var TIERS = [['tots', 'Tots'], ['suau', 'Suau'], ['mitja', 'Mitjà'], ['dur', 'Dur']];
+  var TIER_NAME = { suau: 'Suau', mitja: 'Mitjà', dur: 'Dur' };
+  var data = null, filter = 'tots';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function render() {
+    var list = document.getElementById('list'); list.innerHTML = '';
+    var rules = data.rules, ports = data.ports.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ca'); });
+    var shown = ports.filter(function (p) { return filter === 'tots' || p.tier === filter; });
+    shown.forEach(function (p) {
+      var li = el('li', 'port' + (p.active ? '' : ' off'));
+      var left = el('span'); left.appendChild(el('b', '', p.name));
+      if (!p.active) left.appendChild(el('span', 'off-t', 'Desactivat temporalment (neu o gel)'));
+      li.appendChild(left);
+      li.appendChild(el('span', 'chip ' + p.tier, TIER_NAME[p.tier] + ' · ' + rules.tierPoints[p.tier] + ' punts'));
+      list.appendChild(li);
+    });
+    if (!shown.length) list.appendChild(el('li', 'msg', 'Cap port en aquest nivell.'));
+    var f = document.getElementById('filters'); f.innerHTML = '';
+    TIERS.forEach(function (t) {
+      var n = t[0] === 'tots' ? ports.length : ports.filter(function (p) { return p.tier === t[0]; }).length;
+      var b = el('button', '', t[1] + ' (' + n + ')'); b.type = 'button'; b.setAttribute('aria-pressed', String(filter === t[0]));
+      b.addEventListener('click', function () { filter = t[0]; render(); });
+      f.appendChild(b);
+    });
+  }
+  function start() {
+    document.getElementById('r-pts').textContent = 'Suau ' + data.rules.tierPoints.suau + ' · mitjà ' + data.rules.tierPoints.mitja + ' · dur ' + data.rules.tierPoints.dur + '. Escales: ' + data.rules.stairsPoints + ' punts.';
+    document.getElementById('r-cap').textContent = 'Màxim ' + data.rules.dayCap + ' punts d\'escaneig al dia, amb ' + data.rules.gapMinutes + ' minuts entre escanejos. Només puntuen els dissabtes i diumenges de port.';
+    var st = document.getElementById('stairs'); st.innerHTML = '';
+    data.escales.forEach(function (s) {
+      var li = el('li', 'port' + (s.active ? '' : ' off'));
+      li.appendChild(el('b', '', s.name));
+      li.appendChild(el('span', 'chip', data.rules.stairsPoints + ' punts per pujada'));
+      st.appendChild(li);
+    });
+    render();
+  }
+  if (!API) { document.getElementById('list').innerHTML = '<li class="msg">Falta configurar la pàgina (config.js).</li>'; return; }
+  fetch(API + '/api/ports').then(function (r) { return r.json(); }).then(function (j) { data = j; start(); })
+    .catch(function () { document.getElementById('list').innerHTML = '<li class="msg">No hem pogut carregar la llista de ports. Torna-ho a provar d\'aquí a un moment.</li>'; });
+}());
+</script>
+</body>
+</html>
