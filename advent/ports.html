@@ -39,6 +39,18 @@ h2{font-family:var(--font-d);font-size:1.25rem;letter-spacing:-.01em;margin:34px
 ul{list-style:none;margin:0;padding:0}
 li.port{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
 li.port b{font-weight:600}
+li.port.has{display:block;padding:0}
+li.port.has details{padding:0}
+li.port.has summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;cursor:pointer;list-style:none}
+li.port.has summary::-webkit-details-marker{display:none}
+li.port.has summary b::after{content:' ▾';color:var(--mute);font-weight:400;font-size:.8em}
+li.port.has details[open] summary b::after{content:' ▴'}
+.fitxa{padding:2px 4px 14px;font-size:.92rem;color:var(--sub)}
+.fitxa p{margin:0 0 8px}
+.dades{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dades span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card);color:var(--ink);font-size:.88rem}
+.dades b{font-family:var(--font-d)}
+.nota{font-size:.8rem;color:var(--mute)}
 li.off{color:var(--mute)}
 li.off b{text-decoration:line-through}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.8rem;color:var(--sub);white-space:nowrap}
@@ -90,8 +102,26 @@ li.off b{text-decoration:line-through}
       var li = el('li', 'port' + (p.active ? '' : ' off'));
       var left = el('span'); left.appendChild(el('b', '', p.name));
       if (!p.active) left.appendChild(el('span', 'off-t', 'Desactivat temporalment (neu o gel)'));
-      li.appendChild(left);
-      li.appendChild(el('span', 'chip ' + p.tier, TIER_NAME[p.tier] + ' · ' + rules.tierPoints[p.tier] + ' punts'));
+      var chip = el('span', 'chip ' + p.tier, TIER_NAME[p.tier] + ' · ' + rules.tierPoints[p.tier] + ' punts');
+      if (p.from || p.info) {
+        // Fitxa desplegable: només amb el que tenim confirmat (sortida i, si hi ha una font, les xifres).
+        li.className += ' has';
+        var det = el('details'), sum = el('summary');
+        sum.appendChild(left); sum.appendChild(chip); det.appendChild(sum);
+        var box = el('div', 'fitxa');
+        if (p.from) { var pf = el('p'); pf.appendChild(el('b', '', 'Sortida: ')); pf.appendChild(document.createTextNode(p.from)); box.appendChild(pf); }
+        if (p.info) {
+          var d = el('div', 'dades'), i = p.info, nf = new Intl.NumberFormat('ca');
+          [['Distància', nf.format(i.km) + ' km'], ['Desnivell', nf.format(i.gain) + ' m'], ['Pendent mitjana', nf.format(i.avg) + ' %'], ['Cim', nf.format(i.top) + ' m']].forEach(function (x) {
+            var c = el('span'); c.appendChild(document.createTextNode(x[0] + ' ')); c.appendChild(el('b', '', x[1])); d.appendChild(c);
+          });
+          box.appendChild(d);
+          var n = el('p', 'nota'); n.appendChild(document.createTextNode('Dades aproximades segons '));
+          var a = el('a', '', i.source.name); a.href = i.source.url; a.target = '_blank'; a.rel = 'noopener'; n.appendChild(a); n.appendChild(document.createTextNode('. Poden variar segons el punt de sortida.'));
+          box.appendChild(n);
+        }
+        det.appendChild(box); li.appendChild(det);
+      } else { li.appendChild(left); li.appendChild(chip); }
       list.appendChild(li);
     });
     if (!shown.length) list.appendChild(el('li', 'msg', 'Cap port en aquest nivell.'));
