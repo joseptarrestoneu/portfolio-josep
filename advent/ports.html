@@ -57,7 +57,7 @@ li.off b{text-decoration:line-through}
 
   <div class="box" id="rules">
     <p><b>Punts per pujada escanejada.</b> <span id="r-pts">Suau 10 · mitjà 20 · dur 30.</span></p>
-    <p id="r-cap">Màxim 100 punts d'escaneig al dia, amb 10 minuts entre escanejos. Només puntuen els dissabtes i diumenges de port.</p>
+    <p id="r-cap">Màxim 100 punts d'escaneig al dia a la classificació general, amb 3 minuts entre escanejos. A la general només puntuen els dissabtes i diumenges de port; els altres dies la pujada compta a la classificació de ports.</p>
     <p class="small">Els QR no es veuen aquí: són als cartells dels ports. Si no tens cobertura al cim, apunta el codi que hi ha sota el QR i escriu-lo després al calendari.</p>
   </div>
 
@@ -105,7 +105,7 @@ li.off b{text-decoration:line-through}
   }
   function start() {
     document.getElementById('r-pts').textContent = 'Suau ' + data.rules.tierPoints.suau + ' · mitjà ' + data.rules.tierPoints.mitja + ' · dur ' + data.rules.tierPoints.dur + '. Escales: ' + data.rules.stairsPoints + ' punts.';
-    document.getElementById('r-cap').textContent = 'Màxim ' + data.rules.dayCap + ' punts d\'escaneig al dia, amb ' + data.rules.gapMinutes + ' minuts entre escanejos. Només puntuen els dissabtes i diumenges de port.';
+    document.getElementById('r-cap').textContent = 'Màxim ' + data.rules.dayCap + ' punts d\'escaneig al dia, amb ' + data.rules.gapMinutes + ' minuts entre escanejos. A la general només puntuen els dissabtes i diumenges de port; els altres dies la pujada compta a la classificació de ports (ports diferents).';
     var st = document.getElementById('stairs'); st.innerHTML = '';
     data.escales.forEach(function (s) {
       var li = el('li', 'port' + (s.active ? '' : ' off'));

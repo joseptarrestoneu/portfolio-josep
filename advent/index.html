@@ -276,8 +276,9 @@ footer a{margin-right:4px}
 
   <section class="rank" aria-labelledby="rk-h">
     <h2 id="rk-h">Classificació</h2>
-    <p class="note">Cada pregunta val 100 punts si l'encertes a la primera, i els QR dels ports i de les escales n'afegeixen més (fins a 100 al dia). Si hi ha empat, passa davant qui ha arribat abans. Més detalls a les <a href="bases.html">bases</a> i a la <a href="ports.html">llista de ports</a>.</p>
-    <div class="tablewrap"><table id="rank-table"><thead><tr><th>#</th><th>Jugador</th><th>Punts</th><th>Encerts</th></tr></thead><tbody id="rank"></tbody></table></div>
+    <div class="lv" id="rk-tabs" role="group" aria-label="Tria la classificació"></div>
+    <p class="note"><span id="rk-note"></span> Més detalls a les <a href="bases.html">bases</a> i a la <a href="ports.html">llista de ports</a>.</p>
+    <div class="tablewrap"><table id="rank-table"><thead><tr id="rank-head"><th>#</th><th>Jugador</th><th>Punts</th><th>Encerts</th></tr></thead><tbody id="rank"></tbody></table></div>
   </section>
 
   <footer>
@@ -376,6 +377,6 @@ footer a{margin-right:4px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261129c"></script>
+<script src="app.js?v=20261201a"></script>
 </body>
 </html>

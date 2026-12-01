@@ -16,9 +16,9 @@ const gQueue = [];
 
 let CONTENT = [];
 const CUR_LOCKED = 'Respon la pregunta d’aquesta etapa i descobriràs la curiositat que la completa.';
-const S = { raw: 0, today: 0, start: '2026-12-01', session: null, profile: null, progress: {}, answers: {}, scans: [], lb: { rows: [], me: null } };
+const S = { raw: 0, today: 0, start: '2026-12-01', session: null, profile: null, progress: {}, answers: {}, scans: [], lb: { rows: [], me: null }, lbE: { rows: [], me: null }, lbP: { rows: [], me: null } };
 // Regles dels QR. Són les de l'API (/api/ports); aquests valors només es fan servir si l'API no respon.
-let RULES = { tierPoints: { suau: 10, mitja: 20, dur: 30 }, stairsPoints: 5, dayCap: 100, gapMinutes: 10 };
+let RULES = { tierPoints: { suau: 10, mitja: 20, dur: 30 }, stairsPoints: 5, stepsPerClimb: 109, dayCap: 100, gapMinutes: 3 };
 let current = null, lastFocus = null, toastTimer = null, refreshing = false, again = false;
 
 /* ---------- utilitats ---------- */
@@ -61,7 +61,7 @@ function errText(e) {
 const ROUTES = {
   get_today:       () => ['GET', '/api/today'],
   get_state:       () => ['GET', '/api/state'],
-  get_leaderboard: a => ['GET', '/api/leaderboard?limit=' + a.p_limit],
+  get_leaderboard: a => ['GET', '/api/leaderboard?limit=' + a.p_limit + (a.p_kind ? '&kind=' + a.p_kind : '')],
   create_profile:  a => ['POST', '/api/profile', { alias: a.p_alias, newsletter: a.p_newsletter, weekly: a.p_weekly }],
   join_weekly:     () => ['POST', '/api/weekly', { on: true }],
   subscribe:       a => ['POST', '/api/subscribe', { email: a.p_email, consent: a.p_consent, website: a.p_website }],
@@ -107,7 +107,7 @@ async function refresh() {
       ((st && st.progress) || []).forEach(p => { S.progress[p.day] = p; });
       ((st && st.answers) || []).forEach(a => { S.answers[a.day] = a; });
     } catch (e) { if (e.message !== 'not_authenticated') toast(errText(e)); }
-    try { S.lb = await call('get_leaderboard', { p_limit: 50 }); } catch (e) { /* es manté l'anterior */ }
+    try { await loadBoards(); } catch (e) { /* es manté l'anterior */ }
     renderAll();
     if (S.session && !S.profile) showOnboarding();
   } finally {
@@ -310,16 +310,41 @@ function renderGrid() {
     grid.appendChild(b);
   });
 }
+let rankTab = 'general';
+const RANK_TABS = [['general', 'General'], ['escales', 'Escales'], ['ports', 'Ports']];
+async function loadBoards() {
+  const [g, e, p] = await Promise.allSettled([call('get_leaderboard', { p_limit: 50 }), call('get_leaderboard', { p_limit: 50, p_kind: 'escales' }), call('get_leaderboard', { p_limit: 50, p_kind: 'ports' })]);
+  if (g.status === 'fulfilled') S.lb = g.value;
+  if (e.status === 'fulfilled') S.lbE = e.value;
+  if (p.status === 'fulfilled') S.lbP = p.value;
+}
+const BOARD = {
+  general: { head: ['#', 'Jugador', 'Punts', 'Encerts'], cells: r => [r.rank, r.alias, r.points, r.correct + '/' + r.answered], empty: 'Encara no hi ha cap punt. Obre una etapa i respon la pregunta!',
+    note: 'Cada pregunta val 100 punts si l’encertes a la primera, i els QR dels ports i de les escales (els dies marcats) n’afegeixen més, fins a 100 al dia. Si hi ha empat, passa davant qui ha arribat abans.' },
+  escales: { head: ['#', 'Jugador', 'Pujades', 'Escales'], cells: r => [r.rank, r.alias, r.climbs, r.steps], empty: 'Encara ningú ha escanejat les escales de Torelló.',
+    note: 'Classificació pròpia, independent de la general: cada pujada a les escales de les Serrasses de Torelló són ' + RULES.stepsPerClimb + ' escales, qualsevol dia. Si hi ha empat, passa davant qui hi ha arribat abans.' },
+  ports: { head: ['#', 'Jugador', 'Ports', 'Punts'], cells: r => [r.rank, r.alias, r.ports, r.points], empty: 'Encara ningú ha escanejat cap port.',
+    note: 'Classificació pròpia, independent de la general: compten els ports diferents que has pujat, qualsevol dia (repetir un port no suma). En cas d’empat, decideixen els punts dels ports i, després, qui hi ha arribat abans.' }
+};
 function renderRank() {
+  const tabs = $('rk-tabs'); tabs.innerHTML = '';
+  RANK_TABS.forEach(([k, label]) => {
+    const b = mk('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', String(k === rankTab));
+    b.addEventListener('click', () => { rankTab = k; renderRank(); });
+    tabs.appendChild(b);
+  });
+  const B = BOARD[rankTab], data = (rankTab === 'escales' ? S.lbE : rankTab === 'ports' ? S.lbP : S.lb) || { rows: [], me: null };
+  $('rk-note').textContent = B.note;
+  const hr = $('rank-head'); hr.innerHTML = ''; B.head.forEach(h => hr.appendChild(mk('th', '', h)));
   const tb = $('rank'); tb.innerHTML = '';
-  const rows = (S.lb && S.lb.rows) || [], me = S.lb && S.lb.me;
+  const rows = data.rows || [], me = data.me;
   const add = (r, mine) => {
     const tr = mk('tr', mine ? 'me' : '');
-    [r.rank, r.alias, r.points, r.correct + '/' + r.answered].forEach(v => tr.appendChild(mk('td', '', String(v))));
+    B.cells(r).forEach(v => tr.appendChild(mk('td', '', String(v))));
     tb.appendChild(tr);
   };
   if (!rows.length) {
-    const tr = mk('tr'), td = mk('td', 'empty', 'Encara no hi ha cap punt. Obre una etapa i respon la pregunta!'); td.colSpan = 4; tr.appendChild(td); tb.appendChild(tr); return;
+    const tr = mk('tr'), td = mk('td', 'empty', B.empty); td.colSpan = 4; tr.appendChild(td); tb.appendChild(tr); return;
   }
   rows.forEach(r => add(r, me && r.rank === me.rank));
   if (me && !rows.some(r => r.rank === me.rank)) {
@@ -363,8 +388,8 @@ function levelText(x, k) { const c = x.challenges && x.challenges[k]; return c ?
 function levelLabel(k) { const l = CH_LEVELS.find(v => v[0] === k); return l ? l[1] : ''; }
 function ruleText(x) {
   const R = RULES, t = R.tierPoints;
-  if (x.kind === 'ports') return 'Cada pujada escanejada suma punts segons el port: suau ' + t.suau + ', mitjà ' + t.mitja + ', dur ' + t.dur + ' (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Tria els ports a la llista. Adapta l’esforç a com et trobes i a les condicions (fred, llum, gel); si un port no és practicable, tria’n un altre.';
-  if (x.kind === 'escales') return 'Cada pujada escanejada a les escales de Torelló suma ' + R.stairsPoints + ' punts (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant. Seguretat: calçat de carrer o esportiu (mai calapeus), mà a la barana, atenció amb el mullat i el gel, i atura’t si notes mareig o dolor.';
+  if (x.kind === 'ports') return 'Cada pujada escanejada suma punts segons el port: suau ' + t.suau + ', mitjà ' + t.mitja + ', dur ' + t.dur + ' (fins a ' + R.dayCap + ' al dia a la classificació general, amb ' + R.gapMinutes + ' minuts entre escanejos). Els altres dies també compten a la classificació de ports. Tria els ports a la llista. Adapta l’esforç a com et trobes i a les condicions (fred, llum, gel); si un port no és practicable, tria’n un altre.';
+  if (x.kind === 'escales') return 'Cada pujada escanejada a les escales de Torelló (' + R.stepsPerClimb + ' escales) suma ' + R.stairsPoints + ' punts a la general (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Es pot pujar tants cops com vulguis, qualsevol dia: les pujades dels altres dies compten a la classificació d’escales. Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant. Seguretat: calçat de carrer o esportiu (mai calapeus), mà a la barana, atenció amb el mullat i el gel, i atura’t si notes mareig o dolor.';
   return '';
 }
 function renderChallenge(x) {
@@ -399,10 +424,7 @@ function hideScan() { $('sc').classList.remove('on'); $('sc').setAttribute('aria
 $('sc-ok').addEventListener('click', hideScan);
 function scanError(e) {
   const d = (e && e.data) || {}, m = (e && e.message) || '';
-  if (m === 'out_of_window') {
-    const days = (d.days || []).map(shortDate).join(', ');
-    return d.kind === 'escales' ? 'Les escales només puntuen els dimecres d’escales (' + days + ').' : 'Els ports només puntuen dissabte i diumenge (' + days + ').';
-  }
+  if (m === 'out_of_window') return 'Els escanejos només compten del 1 al 24 de desembre.';
   if (m === 'too_soon') { const w = Math.max(1, Number(d.wait) || 0), mn = Math.floor(w / 60); return 'Massa aviat: espera ' + (mn ? mn + ' min ' : '') + (w % 60) + ' s abans del següent escaneig.'; }
   return errText(e);
 }
@@ -414,21 +436,21 @@ function updateScanCount() {
   el.textContent = mine.length ? 'Escanejos d’aquesta etapa: ' + mine.length + ' · ' + pts + '/' + RULES.dayCap + ' punts' : 'Encara no has escanejat cap codi en aquesta etapa.';
 }
 function renderScan(x) {
-  const on = x.kind === 'ports' || x.kind === 'escales';
-  $('p-scan').hidden = !on;
-  if (!on) return;
-  $('p-scan-h').textContent = x.kind === 'ports' ? 'QR del cim' : 'QR de les escales';
+  // Es pot escanejar qualsevol dia (fora dels dies marcats compta a les classificacions d'escales i de ports), així que la secció és a totes les etapes.
+  $('p-scan').hidden = false;
+  $('p-scan-h').textContent = x.kind === 'ports' ? 'QR del cim' : x.kind === 'escales' ? 'QR de les escales' : 'QR de ports i escales';
   updateScanCount();
 }
 async function doScan(code) {
   try {
     const r = await call('scan', { p_code: code, p_day: current || undefined }); // el dia només el fa servir el mode prova
     S.scans.push({ day: r.day || S.raw, name: r.name, kind: r.kind, tier: r.tier, points: r.points, at: new Date().toISOString() });
-    try { S.lb = await call('get_leaderboard', { p_limit: 50 }); } catch (e) { /* ok */ }
+    try { await loadBoards(); } catch (e) { /* ok */ }
     renderAll(); updateScanCount();
     let m = 'Pujada ' + r.today.scans + ' d’avui · ' + r.today.points + '/' + r.cap + ' punts d’escaneig.';
-    if (r.capped && r.points === 0) m = 'Has arribat al tope de ' + r.cap + ' punts d’escaneig d’avui. L’escaneig queda guardat, però ja no suma.';
-    else if (r.capped) m += ' Has arribat al tope d’avui.';
+    if (r.counts === false) m = r.kind === 'escales' ? 'Pujada guardada: ja tens ' + S.scans.filter(z => z.kind === 'escales').length * RULES.stepsPerClimb + ' escales a la classificació d’escales. Avui no suma punts a la general.' : 'Pujada guardada a la classificació de ports. Avui no suma punts a la general.';
+    if (r.counts !== false && r.capped && r.points === 0) m = 'Has arribat al tope de ' + r.cap + ' punts d’escaneig d’avui. L’escaneig queda guardat, però ja no suma.';
+    else if (r.counts !== false && r.capped) m += ' Has arribat al tope d’avui.';
     showScan(r.points > 0 ? '+' + r.points + ' punts · ' + r.name : r.name, m, false);
   } catch (e) { showScan('No s’ha pogut validar', scanError(e), false); }
 }
@@ -620,7 +642,7 @@ async function answer(d, oi) {
       const data = await call('get_question', { p_day: d });
       renderQuestion(d, data);
     }
-    try { S.lb = await call('get_leaderboard', { p_limit: 50 }); } catch (e) { /* ok */ }
+    try { await loadBoards(); } catch (e) { /* ok */ }
     renderAll();
   } catch (e) {
     toast(errText(e));
