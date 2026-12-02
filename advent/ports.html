@@ -51,6 +51,10 @@ li.port.has details[open] summary b::after{content:' ▴'}
 .dades span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card);color:var(--ink);font-size:.88rem}
 .dades b{font-family:var(--font-d)}
 .nota{font-size:.8rem;color:var(--mute)}
+.mapa{height:300px;border-radius:12px;border:1px solid var(--line);margin:4px 0 10px;background:var(--card)}
+.perfil svg{width:100%;height:auto;display:block}
+.perfil h3{font-family:var(--font-d);font-size:.95rem;margin:10px 0 2px;color:var(--ink)}
+.llegenda{font-size:.78rem;color:var(--mute);margin:2px 0 8px}
 li.off{color:var(--mute)}
 li.off b{text-decoration:line-through}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.8rem;color:var(--sub);white-space:nowrap}
@@ -93,6 +97,46 @@ li.off b{text-decoration:line-through}
   var TIERS = [['tots', 'Tots'], ['suau', 'Suau'], ['mitja', 'Mitjà'], ['dur', 'Dur']];
   var TIER_NAME = { suau: 'Suau', mitja: 'Mitjà', dur: 'Dur' };
   var data = null, filter = 'tots';
+  var TRACKS = ['bellmunt']; // ports amb traçat i perfil (tracks/<id>.json)
+  var leafletP = null;
+  function loadLeaflet() {
+    if (leafletP) return leafletP;
+    leafletP = new Promise(function (ok, ko) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+      var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = function () { ok(window.L); }; s.onerror = ko; document.head.appendChild(s);
+    });
+    return leafletP;
+  }
+  // Perfil d'elevació en SVG, pintat per pendent. T = [[lat, lon, altitud, km], ...]
+  function profileSvg(T) {
+    var W = 720, H = 220, pl = 48, pb = 26, pt = 10, pr = 8, kmMax = T[T.length - 1][3];
+    var alts = T.map(function (p) { return p[2]; }), lo = Math.floor(Math.min.apply(null, alts) / 50) * 50, hi = Math.ceil(Math.max.apply(null, alts) / 50) * 50;
+    function X(k) { return pl + (W - pl - pr) * k / kmMax; } function Y(a) { return pt + (H - pt - pb) * (1 - (a - lo) / (hi - lo)); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Perfil d\'elevació de la pujada">';
+    for (var a = lo; a <= hi; a += 100) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(a) + '" y2="' + Y(a) + '" stroke="currentColor" opacity=".15"/><text x="' + (pl - 6) + '" y="' + (Y(a) + 4) + '" font-size="11" text-anchor="end" fill="currentColor" opacity=".7">' + a + ' m</text>';
+    for (var k = 0; k <= Math.floor(kmMax); k++) s += '<text x="' + X(k) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">' + k + ' km</text>';
+    for (var i = 1; i < T.length; i++) {
+      var p = T[i - 1], q = T[i], g = (q[2] - p[2]) / ((q[3] - p[3]) * 1000) * 100, c = g < 4 ? '#6aa84f' : g < 8 ? '#f1c232' : g < 12 ? '#e69138' : '#cc0000';
+      s += '<polygon points="' + X(p[3]) + ',' + Y(p[2]) + ' ' + X(q[3]) + ',' + Y(q[2]) + ' ' + X(q[3]) + ',' + Y(lo) + ' ' + X(p[3]) + ',' + Y(lo) + '" fill="' + c + '" opacity=".9"/>';
+    }
+    return s + '</svg>';
+  }
+  function showTrack(id, box) {
+    if (box.getAttribute('data-ok')) return; box.setAttribute('data-ok', '1');
+    Promise.all([fetch('tracks/' + id + '.json').then(function (r) { return r.json(); }), loadLeaflet()]).then(function (res) {
+      var T = res[0], L = res[1], mapEl = el('div', 'mapa'), pf = el('div', 'perfil');
+      box.appendChild(mapEl); box.appendChild(pf);
+      var map = L.map(mapEl, { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+      var ll = T.map(function (p) { return [p[0], p[1]]; }), line = L.polyline(ll, { color: '#2D6CDF', weight: 5 }).addTo(map);
+      L.circleMarker(ll[0], { radius: 7, color: '#2a9d3a', fillOpacity: 1 }).addTo(map).bindTooltip('Sortida');
+      L.circleMarker(ll[ll.length - 1], { radius: 7, color: '#c0392b', fillOpacity: 1 }).addTo(map).bindTooltip('Cim');
+      map.fitBounds(line.getBounds(), { padding: [20, 20] }); setTimeout(function () { map.invalidateSize(); map.fitBounds(line.getBounds(), { padding: [20, 20] }); }, 50);
+      pf.appendChild(el('h3', '', 'Perfil aproximat'));
+      var sv = el('div'); sv.innerHTML = profileSvg(T); pf.appendChild(sv);
+      pf.appendChild(el('p', 'llegenda', 'Color per pendent: verd < 4 %, groc 4–8 %, taronja 8–12 %, vermell > 12 %. Altituds d\'un model del terreny: orientatives.'));
+    }).catch(function () { box.appendChild(el('p', 'nota', 'No s\'ha pogut carregar el mapa.')); });
+  }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function render() {
     var list = document.getElementById('list'); list.innerHTML = '';
@@ -121,6 +165,7 @@ li.off b{text-decoration:line-through}
           box.appendChild(n);
         }
         det.appendChild(box); li.appendChild(det);
+        if (TRACKS.indexOf(p.id) >= 0) det.addEventListener('toggle', function () { if (det.open) showTrack(p.id, box); });
       } else { li.appendChild(left); li.appendChild(chip); }
       list.appendChild(li);
     });
