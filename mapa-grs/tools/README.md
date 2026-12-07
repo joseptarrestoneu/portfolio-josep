@@ -13,3 +13,7 @@ Mateix procés amb `dlprar.mjs` (baixa a `raw_prar/`, rellançable), `process_pr
 ## Senders al mapa d'ultraciclisme
 
 El mapa d'ultraciclisme (`mapa-ultraciclisme/`) té una capa opcional amb els senders (xips apagats per defecte). Fa servir la mateixa base i projecció que el mapa de senders. Les dades es llegeixen de `mapa-ultraciclisme/senders.json`, que es genera amb `node export_senders.mjs` a partir de `mapa-grs/index.html` (cal rellançar-ho cada cop que s'actualitzin els senders). Si canvien els recomptes per tipus, actualitza `SEN_COUNT` a `mapa-ultraciclisme/index.html`. La posició dels esdeveniments és la projecció de `lat`/`lon` amb aquesta mateixa base (`x`,`y`); en afegir un esdeveniment nou, calcula-les amb la projecció de `base.mjs`.
+
+## PR de la Regió de Múrcia
+
+Mateix procés amb `dlprmu.mjs` (baixa a `raw_prmu/` a partir de `meta_prmu.json`, la llista de relacions `PR-MU` que dóna Overpass dins `ISO3166-2=ES-MC`; es pot rellançar per reintentar), `process_prmu.mjs` i `build_prmu.cjs`. Les targetes enllacen al llistat de la FMRM; no se'n copien dades. El PR-MU 135 existeix a OpenStreetMap però Overpass no en serveix la geometria, així que no hi és. Després, `node export_senders.mjs` actualitza el mapa d'ultraciclisme.

@@ -1,4 +1,4 @@
-const fs=require('fs');const h=fs.readFileSync('C:/Users/Josep Tarres/Documents/Developer/portfolio-josep/mapa-grs/index.html','utf8');
+const fs=require('fs');const h=fs.readFileSync('C:/Users/Josep Tarres/Documents/Developer/portfolio-josep/mapa-grs/index.html','utf8').replace(/\r\n/g,'\n');
 const a=h.indexOf('<script>const SD=');const b=h.indexOf('</script>',a);
 console.log('bloc',a,b,b-a);
 const code=h.slice(a+8,b);
