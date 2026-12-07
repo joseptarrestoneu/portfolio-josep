@@ -9,3 +9,7 @@ Nota: les dades en brut de GR, vies verdes, camins de Santiago, EuroVelo i PR de
 ## PR d'Aragó
 
 Mateix procés amb `dlprar.mjs` (baixa a `raw_prar/`, rellançable), `process_prar.mjs` i `build_prar.cjs`. La llista de relacions (`meta_prar.json`, 209 relacions) es genera amb una consulta Overpass pels PR-HU, PR-TE i PR-Z. Les targetes enllacen al llistat de la FAM (https://www.senderosfam.es/senderos/senderos_de_pequeno_recorrido/); no se'n copien dades. Cal adaptar les rutes dels scripts a la teva carpeta de treball.
+
+## Senders al mapa d'ultraciclisme
+
+El mapa d'ultraciclisme (`mapa-ultraciclisme/`) té una capa opcional amb els senders (xips apagats per defecte). Fa servir la mateixa base i projecció que el mapa de senders. Les dades es llegeixen de `mapa-ultraciclisme/senders.json`, que es genera amb `node export_senders.mjs` a partir de `mapa-grs/index.html` (cal rellançar-ho cada cop que s'actualitzin els senders). Si canvien els recomptes per tipus, actualitza `SEN_COUNT` a `mapa-ultraciclisme/index.html`. La posició dels esdeveniments és la projecció de `lat`/`lon` amb aquesta mateixa base (`x`,`y`); en afegir un esdeveniment nou, calcula-les amb la projecció de `base.mjs`.
