@@ -220,6 +220,31 @@ if (EMBED) {
   html.embed footer,html.embed .sitefoot{display:none}
   html.embed.nolist #list{display:none}
   .embedcredit{display:none}
+  .propose{position:absolute;right:32px;top:92px}
+  .pbtn{font:600 14px Inter,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 2px 8px rgba(45,108,223,.28);white-space:nowrap}
+  .pbtn:hover{background:#2159bd}
+  .pbtn:focus-visible,#pform input:focus-visible,#pform select:focus-visible,#pform button:focus-visible,.pdx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #pdlg{border:0;border-radius:16px;padding:0;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:48px auto auto;color:var(--ink);background:var(--card);box-shadow:0 20px 60px rgba(17,19,21,.3)}
+  #pdlg::backdrop{background:rgba(17,19,21,.5)}
+  .pdh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 0}
+  .pdh h2{margin:0;font:700 20px 'Space Grotesk',sans-serif}
+  .pdx{border:0;background:none;font-size:22px;line-height:1;color:var(--grey);cursor:pointer;padding:4px 8px;border-radius:8px}
+  .pdx:hover{color:var(--ink)}
+  #pform{box-sizing:border-box;display:grid;gap:10px;padding:12px 18px 18px}
+  #pform .pint{margin:0;font-size:13.5px;color:var(--ink)}
+  #pform .pl{display:grid;gap:4px;font-size:12.5px;color:var(--grey)}
+  #pform input[type=text],#pform input[type=email],#pform select{font:14px Inter,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+  #pform .pnote{margin:0;font-size:12px;color:var(--grey)}
+  #pform .pnote a{color:inherit;text-decoration:underline}
+  #pform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #pform .prow{display:flex;gap:8px;align-items:center}
+  #pform .prow button{font:600 13.5px Inter,sans-serif;padding:9px 16px;border-radius:9px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  #pform .prow button[type=submit]{background:var(--accent);border-color:var(--accent);color:#fff}
+  #pform .prow button:disabled{opacity:.6;cursor:default}
+  #pform .pmsg{margin:0;min-height:1.2em;font-size:13px;color:var(--grey)}
+  #pform .pmsg.ok{color:#1E7B46}#pform .pmsg.err{color:#B3261E}
+  html.embed .propose{display:none}
+  @media(max-width:760px){.propose{position:static;margin:12px 0 0}}
   html.embed .embedcredit{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:2px 10px 12px;font-size:12.5px;color:#5F6670}
   html.embed .embedcredit b{color:var(--ink);font-weight:600}
   html.embed .embedcredit a{color:#5F6670;text-underline-offset:3px}
@@ -256,6 +281,7 @@ if (EMBED) {
   <div class="langs" role="group" data-i18n-aria="langAria" aria-label="Idioma">
     <button type="button" data-lang="ca" aria-pressed="true">CA</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
+  <div class="propose"><button type="button" class="pbtn" id="pbtn" aria-haspopup="dialog" data-i18n="prBtn">Proposa una cursa</button></div>
   <a class="back" href="/">← Josep Tarrés</a><br>
   <span class="tag"><i></i><span data-i18n="tag">Diari d'un Ultraciclista</span></span>
   <h1 data-i18n="h1">Mapa de l'ultraciclisme a Espanya</h1>
@@ -298,6 +324,21 @@ if (EMBED) {
     <div class="list" id="list"></div>
   </aside>
 </main>
+<dialog id="pdlg" aria-labelledby="pd-t">
+  <div class="pdh"><h2 id="pd-t" data-i18n="prBtn">Proposa una cursa</h2><button type="button" class="pdx" id="pf-x" data-i18n-aria="prCancel" aria-label="Tanca">×</button></div>
+  <form id="pform" novalidate data-api="https://api.joseptarrestoneu.com">
+        <p class="pint" data-i18n="prInt"></p>
+        <label class="pl"><span data-i18n="prName"></span><input type="text" id="pf-name" name="name" maxlength="120" required autocomplete="off"></label>
+        <label class="pl"><span data-i18n="prType"></span><select id="pf-type" name="type" required></select></label>
+        <label class="pl"><span data-i18n="prDate"></span><input type="text" id="pf-date" name="date" maxlength="60" data-i18n-ph="prDatePh" autocomplete="off"></label>
+        <label class="pl"><span data-i18n="prWeb"></span><input type="text" id="pf-web" name="web" inputmode="url" maxlength="300" data-i18n-ph="prWebPh" autocomplete="off"></label>
+        <label class="pl"><span data-i18n="prMail"></span><input type="email" id="pf-email" name="email" maxlength="254" autocomplete="email"></label>
+        <p class="pnote"><span data-i18n="prMailNote"></span> <a href="/privadesa.html" target="_blank" rel="noopener" data-i18n="privacy">Política de privadesa</a>.</p>
+        <input type="text" class="hp" id="pf-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="prow"><button type="submit" id="pf-go" data-i18n="prGo"></button><button type="button" id="pf-cancel" data-i18n="prCancel"></button></div>
+        <p class="pmsg" id="pf-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 <div class="embedcredit">
   <span><span data-i18n="embBy">Fet per</span> <b>Josep Tarrés</b></span>
   <a href="https://joseptarrestoneu.com/" target="_blank" rel="noopener" data-i18n="embPort">Portfoli</a>
@@ -390,7 +431,7 @@ const I18N = {
     embT: 'Insereix el mapa al teu web', embAria: 'Codi per inserir el mapa', embCopy: 'Copia el codi', embCopied: 'Codi copiat',
     embP: "Copia aquest codi i enganxa'l a la teva web. Inclou els filtres que tens ara; amb list=0 s'amaga el llistat i amb langs=0 el selector d'idioma. L'alçada s'ajusta sola.",
     about: "Dades recollides el 14-15 de novembre de 2026 a partir de les webs dels organitzadors i de calendaris com bikepacking.com i el calendari d'esdeveniments d'Apidura, i del projecte Kilómetro Cero (elkilometrocero.com). Les dates i els preus són orientatius i canvien cada edició: confirma-ho sempre a la web oficial abans d'inscriure't. Les rutes lliures es poden fer quan vulguis, sense inscripció; surten de montsecloop.com i de les seves «rutas amigas», sempre amb enllaç a la pàgina oficial de cada ruta, i quan només coneixem la província es mostren en un punt aproximat. Les curses que no surten d'un punt d'Espanya es mostren al punt d'arribada. Les brevets surten del calendari 2027 publicat per Rancat (rancat.cat/brevets), que recull totes les d'Espanya (161 cites de 28 clubs), i es mostren a la població del club organitzador (les de Randonneurs Andalucía, al municipi de sortida de cada brevet, segons el seu calendari 2027). A la llista, les targetes de cada club indiquen les distàncies que organitza; la sortida concreta de cada brevet pot variar. Cada brevet enllaça a la seva fitxa. Quatre clubs que tenien brevets el 2026 però encara no surten al calendari 2027 es mantenen amb el calendari 2026. Alguns clubs no tenen ubicació confirmada i només surten a la llista.",
-    nlK: "Newsletter", nlT: "Tecnologia i esport, cada diumenge", nlP: "Un correu a la setmana amb el que vaig aprenent construint productes digitals i fent quilòmetres amb la bici. Amb baixa quan vulguis.", nlLbl: "El teu correu electrònic", nlGo: "Apunta-m'hi", nlC: "Accepto rebre la newsletter setmanal de Josep Tarrés. He llegit la", ctaT: "Aquest mapa l'he fet jo. Si vols una eina així per al teu club o empresa", ctaA: "Parlem", privacy: 'Política de privadesa', portfolio: 'Tornar al portfoli', newsl: 'Novetats', toTop: 'Tornar a dalt ↑',
+    nlK: "Newsletter", nlT: "Tecnologia i esport, cada diumenge", nlP: "Un correu a la setmana amb el que vaig aprenent construint productes digitals i fent quilòmetres amb la bici. Amb baixa quan vulguis.", nlLbl: "El teu correu electrònic", nlGo: "Apunta-m'hi", nlC: "Accepto rebre la newsletter setmanal de Josep Tarrés. He llegit la", ctaT: "Aquest mapa l'he fet jo. Si vols una eina així per al teu club o empresa", ctaA: "Parlem", privacy: 'Política de privadesa', portfolio: 'Tornar al portfoli', newsl: 'Novetats', prBtn: 'Proposa una cursa', prInt: "Falta alguna cursa, brevet o ruta? Explica-me-la i la revisaré.", prName: 'Nom', prType: 'Tipus', prTypePh: 'Tria el tipus…', prOther: 'Altre / no ho sé', prDate: 'Data (opcional)', prDatePh: 'p. ex. març 2027 o per confirmar', prWeb: 'Web o xarxa social (opcional)', prWebPh: 'https://… o Instagram', prMail: 'El teu correu (opcional)', prMailNote: "Només per avisar-te si l'afegeixo. No el comparteixo.", prGo: 'Envia la proposta', prCancel: 'Tanca', prOk: 'Gràcies! He rebut la proposta i la revisaré aviat.', prEname: 'Escriu el nom de la cursa (mínim 3 lletres).', prEtype: 'Tria un tipus.', prEweb: "L'enllaç no sembla vàlid. Posa'n un de web o d'una xarxa social, o deixa-ho en blanc.", prEmail: 'El correu no és vàlid.', prElimit: 'Avui hi ha hagut moltes propostes. Torna-ho a provar demà.', prEnet: "No s'ha pogut enviar. Torna-ho a provar d'aquí una estona.", prSending: 'Enviant…', toTop: 'Tornar a dalt ↑',
     types: { carretera: 'Carretera', gravel: 'Gravel / BTT', mixt: 'Carretera o grava', etapes: 'Per etapes', brevet: 'Brevets (BRM)', ruta: 'Ruta Bikepacking' },
     cc: { and: 'Andalusia', ara: 'Aragó', ast: 'Astúries', can: 'Canàries', cnt: 'Cantàbria', cyl: 'Castella i Lleó', clm: 'Castella-la Manxa', cat: 'Catalunya', val: 'Comunitat Valenciana', ext: 'Extremadura', gal: 'Galícia', bal: 'Illes Balears', rio: 'La Rioja', mad: 'Madrid', mur: 'Múrcia', nav: 'Navarra', pv: 'País Basc' },
     months: ['gen', 'febr', 'març', 'abr', 'maig', 'juny', 'jul', 'ag', 'set', 'oct', 'nov', 'des'],
@@ -434,7 +475,7 @@ const I18N = {
     embT: 'Inserta el mapa en tu web', embAria: 'Código para insertar el mapa', embCopy: 'Copiar código', embCopied: 'Código copiado',
     embP: 'Copia este código y pégalo en tu web. Incluye los filtros actuales; con list=0 se oculta el listado y con langs=0 el selector de idioma. La altura se ajusta sola.',
     about: 'Datos recogidos el 14-15 de noviembre de 2026 a partir de las webs de los organizadores y de calendarios como bikepacking.com y el calendario de eventos de Apidura, y de los proyectos Kilómetro Cero (elkilometrocero.com), Cyclope Palencia (cyclope.es) y TarmacWays (tarmacways.cc). Las fechas y los precios son orientativos y cambian cada edición: confírmalo siempre en la web oficial antes de inscribirte. Las rutas libres se pueden hacer cuando quieras, sin inscripción; salen de montsecloop.com y de sus «rutas amigas», siempre con enlace a la página oficial de cada ruta, y cuando solo conocemos la provincia se muestran en un punto aproximado. Las pruebas que no salen de un punto de España se muestran en el punto de llegada. Los brevets salen del calendario 2027 publicado por Rancat (rancat.cat/brevets), que recoge todos los de España (161 citas de 28 clubes), y se muestran en la población del club organizador (los de Randonneurs Andalucía, en el municipio de salida de cada brevet, según su calendario 2027). En la lista, las etiquetas de cada club indican las distancias que organiza; la salida concreta de cada brevet puede variar. Cada brevet enlaza a su ficha. Cuatro clubes que tenían brevets en 2026 pero todavía no aparecen en el calendario 2027 se mantienen con el calendario 2026. Algunos clubes no tienen ubicación confirmada y solo aparecen en la lista.',
-    nlK: "Newsletter", nlT: "Tecnología y deporte, cada domingo", nlP: "Un correo a la semana con lo que voy aprendiendo construyendo productos digitales y haciendo kilómetros en bici. Con baja cuando quieras.", nlLbl: "Tu correo electrónico", nlGo: "Apúntame", nlC: "Acepto recibir la newsletter semanal de Josep Tarrés. He leído la", ctaT: "Este mapa lo he hecho yo. Si quieres una herramienta así para tu club o empresa", ctaA: "Hablemos", privacy: 'Política de privacidad', portfolio: 'Volver al portfolio', newsl: 'Novedades', toTop: 'Volver arriba ↑',
+    nlK: "Newsletter", nlT: "Tecnología y deporte, cada domingo", nlP: "Un correo a la semana con lo que voy aprendiendo construyendo productos digitales y haciendo kilómetros en bici. Con baja cuando quieras.", nlLbl: "Tu correo electrónico", nlGo: "Apúntame", nlC: "Acepto recibir la newsletter semanal de Josep Tarrés. He leído la", ctaT: "Este mapa lo he hecho yo. Si quieres una herramienta así para tu club o empresa", ctaA: "Hablemos", privacy: 'Política de privacidad', portfolio: 'Volver al portfolio', newsl: 'Novedades', prBtn: 'Propón una carrera', prInt: '¿Falta alguna carrera, brevet o ruta? Cuéntamela y la reviso.', prName: 'Nombre', prType: 'Tipo', prTypePh: 'Elige el tipo…', prOther: 'Otro / no lo sé', prDate: 'Fecha (opcional)', prDatePh: 'p. ej. marzo 2027 o por confirmar', prWeb: 'Web o red social (opcional)', prWebPh: 'https://… o Instagram', prMail: 'Tu correo (opcional)', prMailNote: 'Solo para avisarte si la añado. No lo comparto.', prGo: 'Enviar la propuesta', prCancel: 'Cerrar', prOk: '¡Gracias! He recibido la propuesta y la revisaré pronto.', prEname: 'Escribe el nombre de la carrera (mínimo 3 letras).', prEtype: 'Elige un tipo.', prEweb: 'El enlace no parece válido. Pon uno de web o de una red social, o déjalo en blanco.', prEmail: 'El correo no es válido.', prElimit: 'Hoy ha habido muchas propuestas. Vuelve a intentarlo mañana.', prEnet: 'No se ha podido enviar. Inténtalo de nuevo dentro de un rato.', prSending: 'Enviando…', toTop: 'Volver arriba ↑',
     types: { carretera: 'Carretera', gravel: 'Gravel / BTT', mixt: 'Carretera o gravel', etapes: 'Por etapas', brevet: 'Brevets (BRM)', ruta: 'Ruta Bikepacking' },
     cc: { and: 'Andalucía', ara: 'Aragón', ast: 'Asturias', can: 'Canarias', cnt: 'Cantabria', cyl: 'Castilla y León', clm: 'Castilla-La Mancha', cat: 'Cataluña', val: 'Comunidad Valenciana', ext: 'Extremadura', gal: 'Galicia', bal: 'Islas Baleares', rio: 'La Rioja', mad: 'Madrid', mur: 'Murcia', nav: 'Navarra', pv: 'País Vasco' },
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
@@ -478,7 +519,7 @@ const I18N = {
     embT: 'Embed this map on your site', embAria: 'Code to embed the map', embCopy: 'Copy code', embCopied: 'Code copied',
     embP: "Copy this code and paste it into your site. It includes your current filters; use list=0 to hide the list and langs=0 to hide the language switcher. The height adjusts itself.",
     about: "Data collected on 14–15 November 2026 from the organisers' websites and from calendars such as bikepacking.com and Apidura's events calendar, and from the Kilómetro Cero (elkilometrocero.com), Cyclope Palencia (cyclope.es) and TarmacWays (tarmacways.cc) projects. Dates and prices are indicative and change every edition: always confirm them on the official website before registering. Free routes can be ridden any time, without registration; they come from montsecloop.com and its «rutas amigas», always linking to each route's official page, and when only the province is known they are shown at an approximate point. Events that do not start at a point in Spain are shown at the finish. Brevets come from the 2027 calendar published by Rancat (rancat.cat/brevets), which lists all those in Spain (161 events from 28 clubs), and are shown in the town of the organising club (those of Randonneurs Andalucía at the starting town of each brevet, according to their 2027 calendar). In the list, the tags under each club show the distances it organises; the exact start of each brevet may vary. Each brevet links to its own page. Four clubs that held brevets in 2026 but do not yet appear in the 2027 calendar are kept with their 2026 calendar. Some clubs have no confirmed location and only appear in the list.",
-    nlK: "Newsletter", nlT: "Tech and sport, every Sunday", nlP: "One email a week with what I learn building digital products and riding my bike. Unsubscribe whenever you like.", nlLbl: "Your email address", nlGo: "Sign me up", nlC: "I agree to receive Josep Tarrés’s weekly newsletter. I have read the", ctaT: "I built this map. If you want a tool like this for your club or company", ctaA: "Let's talk", privacy: 'Privacy policy', portfolio: 'Back to portfolio', newsl: 'What’s new', toTop: 'Back to top ↑',
+    nlK: "Newsletter", nlT: "Tech and sport, every Sunday", nlP: "One email a week with what I learn building digital products and riding my bike. Unsubscribe whenever you like.", nlLbl: "Your email address", nlGo: "Sign me up", nlC: "I agree to receive Josep Tarrés’s weekly newsletter. I have read the", ctaT: "I built this map. If you want a tool like this for your club or company", ctaA: "Let's talk", privacy: 'Privacy policy', portfolio: 'Back to portfolio', newsl: 'What’s new', prBtn: 'Suggest a race', prInt: 'Is a race, brevet or route missing? Tell me and I’ll review it.', prName: 'Name', prType: 'Type', prTypePh: 'Pick a type…', prOther: 'Other / not sure', prDate: 'Date (optional)', prDatePh: 'e.g. March 2027 or to be confirmed', prWeb: 'Website or social media (optional)', prWebPh: 'https://… or Instagram', prMail: 'Your email (optional)', prMailNote: 'Only to let you know if I add it. I don’t share it.', prGo: 'Send the suggestion', prCancel: 'Close', prOk: 'Thanks! I’ve received your suggestion and will review it soon.', prEname: 'Enter the race name (at least 3 letters).', prEtype: 'Pick a type.', prEweb: 'That link doesn’t look valid. Use a website or social media link, or leave it blank.', prEmail: 'That email isn’t valid.', prElimit: 'There have been a lot of suggestions today. Please try again tomorrow.', prEnet: 'It couldn’t be sent. Please try again in a while.', prSending: 'Sending…', toTop: 'Back to top ↑',
     types: { carretera: 'Road', gravel: 'Gravel / MTB', mixt: 'Road or gravel', etapes: 'Stage race', brevet: 'Brevets (BRM)', ruta: 'Bikepacking route' },
     cc: { and: 'Andalusia', ara: 'Aragon', ast: 'Asturias', can: 'Canary Islands', cnt: 'Cantabria', cyl: 'Castile and León', clm: 'Castilla–La Mancha', cat: 'Catalonia', val: 'Valencian Community', ext: 'Extremadura', gal: 'Galicia', bal: 'Balearic Islands', rio: 'La Rioja', mad: 'Madrid', mur: 'Murcia', nav: 'Navarre', pv: 'Basque Country' },
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -1225,6 +1266,50 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (typeof ResizeObserver === 'function') new ResizeObserver(post).observe(document.body);
     addEventListener('load', post); post();
   }
+})();
+</script>
+<script>
+(function () {
+  const form = document.getElementById('pform'), btn = document.getElementById('pbtn'); if (!form || !btn || !document.getElementById('pdlg')) return;
+  const api = form.dataset.api.replace(/\/$/, ''), msg = document.getElementById('pf-msg'), go = document.getElementById('pf-go'), sel = document.getElementById('pf-type');
+  const say = (s, kind) => { msg.textContent = s; msg.className = 'pmsg' + (kind ? ' ' + kind : ''); };
+  const fillTypes = () => {
+    const cur = sel.value, ty = I18N[lang].types;
+    sel.innerHTML = '';
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = t('prTypePh'); sel.appendChild(o0);
+    TYPE_IDS.concat('altre').forEach((id) => { const o = document.createElement('option'); o.value = id; o.textContent = id === 'altre' ? t('prOther') : ty[id]; sel.appendChild(o); });
+    sel.value = cur;
+  };
+  fillTypes(); new MutationObserver(fillTypes).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  const dlg = document.getElementById('pdlg');
+  const open = () => { say(''); dlg.showModal(); document.getElementById('pf-name').focus(); };
+  const close = () => { if (dlg.open) dlg.close(); };
+  btn.addEventListener('click', open);
+  document.getElementById('pf-cancel').addEventListener('click', close);
+  document.getElementById('pf-x').addEventListener('click', close);
+  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) close(); }); // clic a la capa fosca
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const name = v('pf-name'), type = sel.value, email = v('pf-email');
+    if (name.length < 3) return say(t('prEname'), 'err');
+    if (!type) return say(t('prEtype'), 'err');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say(t('prEmail'), 'err');
+    go.disabled = true; say(t('prSending'));
+    try {
+      const r = await fetch(api + '/api/proposa-cursa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, type, date: v('pf-date'), web: v('pf-web'), email, lang, hp: v('pf-hp') }) });
+      let j = null; try { j = await r.json(); } catch (e) { /* sense cos */ }
+      if (r.ok && j && j.ok) {
+        say(t('prOk'), 'ok'); form.reset(); fillTypes();
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'mapa-proposa-cursa', event: true }); } catch (e) { /* sense seguiment */ }
+        setTimeout(() => { if (msg.classList.contains('ok')) { close(); say(''); } }, 4000);
+      } else {
+        const code = j && j.error, map = { name_invalid: 'prEname', type_invalid: 'prEtype', web_invalid: 'prEweb', email_invalid: 'prEmail', daily_limit: 'prElimit' };
+        say(t(map[code] || (r.status === 429 ? 'prElimit' : 'prEnet')), 'err');
+      }
+    } catch (e) { say(t('prEnet'), 'err'); }
+    go.disabled = false;
+  });
 })();
 </script>
 <script>
