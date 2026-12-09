@@ -18,7 +18,7 @@ let CONTENT = [];
 const CUR_LOCKED = 'Respon la pregunta d’aquesta etapa i descobriràs la curiositat que la completa.';
 const S = { raw: 0, today: 0, start: '2026-12-01', session: null, profile: null, progress: {}, answers: {}, scans: [], lb: { rows: [], me: null }, lbE: { rows: [], me: null }, lbP: { rows: [], me: null } };
 // Regles dels QR. Són les de l'API (/api/ports); aquests valors només es fan servir si l'API no respon.
-let RULES = { tierPoints: { suau: 10, mitja: 20, dur: 30 }, stairsPoints: 5, stepsPerClimb: 109, dayCap: 100, gapMinutes: 3 };
+let RULES = { tierPoints: { suau: 10, mitja: 20, dur: 30 }, stairsPoints: 5, stepsPerClimb: 109, dayCap: 100, gapMinutes: 1 };
 let current = null, lastFocus = null, toastTimer = null, refreshing = false, again = false;
 
 /* ---------- utilitats ---------- */
@@ -388,8 +388,8 @@ function levelText(x, k) { const c = x.challenges && x.challenges[k]; return c ?
 function levelLabel(k) { const l = CH_LEVELS.find(v => v[0] === k); return l ? l[1] : ''; }
 function ruleText(x) {
   const R = RULES, t = R.tierPoints;
-  if (x.kind === 'ports') return 'Cada pujada escanejada suma punts segons el port: suau ' + t.suau + ', mitjà ' + t.mitja + ', dur ' + t.dur + ' (fins a ' + R.dayCap + ' al dia a la classificació general, amb ' + R.gapMinutes + ' minuts entre escanejos). Els altres dies també compten a la classificació de ports. Tria els ports a la llista. Adapta l’esforç a com et trobes i a les condicions (fred, llum, gel); si un port no és practicable, tria’n un altre.';
-  if (x.kind === 'escales') return 'Cada pujada escanejada a les escales de Torelló (' + R.stepsPerClimb + ' escales) suma ' + R.stairsPoints + ' punts a la general (fins a ' + R.dayCap + ' al dia, amb ' + R.gapMinutes + ' minuts entre escanejos). Es pot pujar tants cops com vulguis, qualsevol dia: les pujades dels altres dies compten a la classificació d’escales. Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant. Seguretat: calçat de carrer o esportiu (mai calapeus), mà a la barana, atenció amb el mullat i el gel, i atura’t si notes mareig o dolor.';
+  if (x.kind === 'ports') return 'Cada pujada escanejada suma punts segons el port: suau ' + t.suau + ', mitjà ' + t.mitja + ', dur ' + t.dur + ' (fins a ' + R.dayCap + ' al dia a la classificació general, amb ' + (R.gapMinutes === 1 ? '1 minut' : R.gapMinutes + ' minuts') + ' entre escanejos). Els altres dies també compten a la classificació de ports. Tria els ports a la llista. Adapta l’esforç a com et trobes i a les condicions (fred, llum, gel); si un port no és practicable, tria’n un altre.';
+  if (x.kind === 'escales') return 'Cada pujada escanejada a les escales de Torelló (' + R.stepsPerClimb + ' escales) suma ' + R.stairsPoints + ' punts a la general (fins a ' + R.dayCap + ' al dia, amb ' + (R.gapMinutes === 1 ? '1 minut' : R.gapMinutes + ' minuts') + ' entre escanejos). Es pot pujar tants cops com vulguis, qualsevol dia: les pujades dels altres dies compten a la classificació d’escales. Es pugen a pas còmode o viu segons el nivell i es baixen sempre caminant. Seguretat: calçat de carrer o esportiu (mai calapeus), mà a la barana, atenció amb el mullat i el gel, i atura’t si notes mareig o dolor.';
   return '';
 }
 function renderChallenge(x) {
