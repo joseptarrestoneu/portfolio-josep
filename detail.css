@@ -66,6 +66,8 @@ body.detail-open { overflow: hidden; }
 .case-hero { padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) clamp(3rem, 6vw, 6rem); }
 .case-hero__title { margin: 0; font-size: clamp(2.5rem, 6vw, 5.6rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
 .case-hero__intro { max-width: 46rem; margin: 2rem 0 0; font-size: clamp(1.1rem, 1.7vw, 1.5rem); color: var(--muted); }
+.case-ai { max-width: 46rem; margin: 1.4rem 0 0; padding-left: 1rem; border-left: 3px solid var(--accent); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; }
+.case-ai strong { font-weight: 600; }
 .case-hero__also { margin: 1.25rem 0 0; color: var(--muted); font-size: .95rem; max-width: 60ch; }
 .case-hero__also a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .case-hero__also a:hover { color: var(--ink, currentColor); }
