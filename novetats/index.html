@@ -197,6 +197,11 @@
   document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('mapes-lang', lang); } catch (e) { /* sense emmagatzematge */ } render(); }));
   document.getElementById('totop').addEventListener('click', (ev) => { ev.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.getElementById('year').textContent = new Date().getFullYear();
+  /* Si véns d'un dels dos mapes, "tornar" et porta a aquell mapa i no a la pàgina dels dos. */
+  try {
+    const r = document.referrer ? new URL(document.referrer) : null;
+    if (r && r.origin === location.origin && /^\/(mapa-ultraciclisme|mapa-grs)\//.test(r.pathname)) document.querySelector('a.back').href = r.pathname + r.search;
+  } catch (e) { /* sense referrer */ }
   render();
 })();
 </script>
