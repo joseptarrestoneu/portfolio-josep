@@ -76,7 +76,7 @@ button { font: inherit; }
   align-items: center; gap: clamp(2rem, 6vw, 7rem); position: relative;
 }
 .hero__copy { padding-bottom: 4rem; }
-.hero h1 { margin: 0; max-width: 16ch; font-size: clamp(2.5rem, 5vw, 5.4rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
+.hero h1 { margin: 0; max-width: 22ch; font-size: clamp(2.1rem, 3.4vw, 3.7rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
 .hero__intro { max-width: 39rem; margin: 2rem 0 0; font-size: clamp(1.05rem, 1.5vw, 1.35rem); color: var(--muted); }
 .hero__actions { display: flex; align-items: center; gap: 1.75rem; margin-top: 2.4rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .8rem 1.25rem; border-radius: 999px; }
@@ -487,7 +487,7 @@ button { font: inherit; }
   }
 
   .hero h1 {
-    font-size: clamp(2.2rem, 10vw, 3.4rem);
+    font-size: clamp(1.9rem, 8vw, 2.8rem);
   }
 
   .hero__actions {
