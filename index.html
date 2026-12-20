@@ -75,7 +75,7 @@
 
     <nav id="main-navigation" class="site-nav" aria-label="Navegació principal" data-nav>
       <a href="#work">Projectes</a>
-      <a href="#serveis">Serveis</a>
+      <a href="#ia">Serveis</a>
       <a href="#about">Sobre mi</a>
       <a href="#process">Procés</a>
       <a href="#articles">Articles</a>
@@ -464,6 +464,92 @@
       <button class="carousel__button carousel__button--next" type="button" aria-label="Projecte següent" data-carousel-next><span aria-hidden="true">→</span></button>
       <p class="carousel__count" aria-live="polite" data-carousel-count></p>
       <p class="carousel__hint"><b aria-hidden="true">+</b> detall del projecte <i aria-hidden="true">·</i> <b aria-hidden="true">↗</b> web publicat</p>
+      </div>
+    </section>
+
+    <section id="ia" class="ia section section--padded" aria-labelledby="ia-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">IA a l'empresa</p>
+        <h2 id="ia-title">Com incorporo la IA als processos de la teva empresa.</h2>
+      </div>
+      <p class="ia__intro reveal">Un mètode en sis passos per passar de la idea als resultats: començant petit, mesurant-ho tot i amb les persones al centre.</p>
+
+      <ol class="ia-flux">
+        <li class="ia-pas reveal">
+          <h3>Diagnosi</h3>
+          <p>Mapejo els processos i detecto les tasques repetitives, amb molt de volum o basades en documents i dades.</p>
+        </li>
+        <li class="ia-pas reveal">
+          <h3>Priorització</h3>
+          <p>Valoro cada tasca per impacte, viabilitat i risc, i decideixo amb l'equip si s'automatitza o si la IA ajuda la persona que la fa.</p>
+        </li>
+        <li class="ia-pas reveal">
+          <h3>Disseny de la solució</h3>
+          <p>Trio la forma adequada (flux fix, flux amb IA, agent o suport a la persona), el nivell d'autonomia i on cal validació humana.</p>
+        </li>
+        <li class="ia-pas reveal">
+          <h3>Prova pilot</h3>
+          <p>Començo per un cas petit i mesurable, amb dades reals i indicadors clars de temps, errors i cost.</p>
+        </li>
+        <li class="ia-pas reveal">
+          <h3>Implantació i formació</h3>
+          <p>Integro la solució a les eines que l'equip ja fa servir i formo les persones perquè l'adoptin amb confiança.</p>
+        </li>
+        <li class="ia-pas reveal">
+          <h3>Seguiment i millora</h3>
+          <p>Mesuro els resultats, ajusto el que calgui i escalo a altres processos.</p>
+        </li>
+      </ol>
+
+      <p class="ia-bucle reveal">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span>És un cicle: cada procés millorat dona dades i aprenentatges per escalar al següent.</span>
+      </p>
+
+      <div class="ia-bloc">
+        <div class="ia-targeta reveal">
+          <h3>Quines tasques prioritzo?</h3>
+          <p>Situo cada tasca segons l'impacte que tindria i com de viable és. Començo pel quadrant superior dret.</p>
+          <svg class="ia-matriu" viewBox="0 0 320 260" role="img" aria-label="Matriu d'impacte i viabilitat: es comença per les tasques d'alt impacte i alta viabilitat">
+            <rect x="40" y="10" width="130" height="110" fill="var(--text)" opacity=".07" rx="6"/>
+            <rect x="175" y="10" width="135" height="110" fill="var(--accent)" opacity=".25" rx="6"/>
+            <rect x="40" y="125" width="130" height="105" fill="var(--text)" opacity=".04" rx="6"/>
+            <rect x="175" y="125" width="135" height="105" fill="var(--text)" opacity=".07" rx="6"/>
+            <text x="242" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">Començo aquí</text>
+            <text x="105" y="32" text-anchor="middle" font-size="11" fill="var(--muted)">Projectes a planificar</text>
+            <text x="105" y="222" text-anchor="middle" font-size="11" fill="var(--muted)">Descarto</text>
+            <text x="242" y="222" text-anchor="middle" font-size="11" fill="var(--muted)">Millores ràpides</text>
+            <circle cx="255" cy="65" r="9" fill="var(--accent)"/>
+            <circle cx="215" cy="90" r="7" fill="var(--accent)" opacity=".8"/>
+            <circle cx="120" cy="70" r="8" fill="var(--text)" opacity=".55"/>
+            <circle cx="240" cy="175" r="6" fill="var(--text)" opacity=".55"/>
+            <circle cx="90" cy="180" r="5" fill="var(--text)" opacity=".3"/>
+            <line x1="40" y1="235" x2="312" y2="235" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="36" y1="8" x2="36" y2="235" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="175" y="254" text-anchor="middle" font-size="11" fill="var(--text)">Viabilitat →</text>
+            <text x="14" y="122" text-anchor="middle" font-size="11" fill="var(--text)" transform="rotate(-90 14 122)">Impacte →</text>
+          </svg>
+        </div>
+
+        <div class="ia-targeta reveal">
+          <h3>Quanta autonomia té la IA?</h3>
+          <p>No tot s'ha d'automatitzar del tot. Per a cada tasca trio el nivell adequat i els punts on una persona valida.</p>
+          <ul class="ia-nivells">
+            <li class="ia-nivell"><b>0</b><div class="ia-barra"><i style="width:4%"></i><span>La persona ho fa tot</span></div></li>
+            <li class="ia-nivell"><b>1</b><div class="ia-barra"><i style="width:25%"></i><span>La IA suggereix</span></div></li>
+            <li class="ia-nivell"><b>2</b><div class="ia-barra"><i style="width:50%"></i><span>La IA prepara, la persona aprova</span></div></li>
+            <li class="ia-nivell"><b>3</b><div class="ia-barra"><i style="width:75%"></i><span>La IA actua, la persona supervisa</span></div></li>
+            <li class="ia-nivell"><b>4</b><div class="ia-barra"><i style="width:100%"></i><span>Automàtic, amb control periòdic</span></div></li>
+          </ul>
+          <div class="ia-llegenda"><span>Més control humà</span><span>Més automatització</span></div>
+        </div>
+      </div>
+
+      <div class="ia-principis">
+        <div class="ia-principi reveal"><h3>La persona al centre</h3><p>La IA ajuda l'equip; no el substitueix sense criteri.</p></div>
+        <div class="ia-principi reveal"><h3>Començar petit</h3><p>Un cas acotat que doni resultats ràpids i aprenentatge.</p></div>
+        <div class="ia-principi reveal"><h3>Mesurar-ho tot</h3><p>Temps, errors i cost, abans i després.</p></div>
+        <div class="ia-principi reveal"><h3>Complir la normativa</h3><p>Protecció de dades (RGPD) i Reglament europeu d'IA (AI Act).</p></div>
       </div>
     </section>
 
