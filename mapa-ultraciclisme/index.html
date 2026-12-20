@@ -815,7 +815,7 @@ function readHash() {
 
 /* ---------- capa de senders (es carrega només quan s'activa un xip) ---------- */
 const SEN_TYPES = ['gr', 'vv', 'camino', 'e', 'pr'];
-const SEN_COUNT = {"camino":36,"e":7,"gr":286,"pr":666,"vv":133};
+const SEN_COUNT = {"camino":36,"e":7,"gr":286,"pr":693,"vv":133};
 const SCOL = { gr: '#2D6CDF', e: '#111315', camino: '#8A8F98', vv: '#1E9E57', pr: '#D9822B' };
 let SEN = null, senLoading = null;
 const sNorm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s\-_.]/g, '');

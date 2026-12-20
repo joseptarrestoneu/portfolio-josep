@@ -17,3 +17,7 @@ El mapa d'ultraciclisme (`mapa-ultraciclisme/`) té una capa opcional amb els se
 ## PR de la Regió de Múrcia
 
 Mateix procés amb `dlprmu.mjs` (baixa a `raw_prmu/` a partir de `meta_prmu.json`, la llista de relacions `PR-MU` que dóna Overpass dins `ISO3166-2=ES-MC`; es pot rellançar per reintentar), `process_prmu.mjs` i `build_prmu.cjs`. Les targetes enllacen al llistat de la FMRM; no se'n copien dades. El PR-MU 135 existeix a OpenStreetMap però Overpass no en serveix la geometria, així que no hi és. Després, `node export_senders.mjs` actualitza el mapa d'ultraciclisme.
+
+## PR de Navarra
+
+Mateix procés amb `dlprna.mjs` (baixa a `raw_prna/` a partir de `meta_prna.json`, la llista de relacions `PR-NA` que dóna Overpass; es pot rellançar diverses vegades perquè els servidors d'Overpass van sovint saturats), `process_prna.mjs` i `build_prna.cjs`. A OpenStreetMap només hi ha unes 27 rutes PR-NA, molt menys que al cercador de la FNDME; les targetes enllacen al cercador de la Federació Navarra de Deportes de Montaña y Escalada (https://senderos.nafarmendi.org/) i no se'n copien dades ni tracks. Després, `node export_senders.mjs` actualitza el mapa d'ultraciclisme i `SEN_COUNT`.
