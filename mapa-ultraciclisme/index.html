@@ -220,7 +220,7 @@ if (EMBED) {
   .sitefoot a{color:inherit;text-decoration:none}
   .sitefoot a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
   .sitefoot>a:last-child{justify-self:end}
-  @media (max-width:900px){main{grid-template-columns:1fr;padding:8px 8px 24px}.frow{grid-template-columns:1fr;gap:6px}.ftop{display:grid;grid-template-columns:1fr 1fr}.ftop input[type=search]{grid-column:1/-1}.lc{position:static}.cal{aspect-ratio:auto;max-height:none;overflow:visible}header{padding:20px 12px 8px}footer{padding:0 12px 24px}.list{max-height:none}.sitefoot{grid-template-columns:1fr;gap:1rem;padding:1.25rem 12px 24px}.sitefoot>a:last-child{justify-self:start}.mapwrap{position:relative;top:auto;aspect-ratio:auto}.mapwrap>svg{height:auto;aspect-ratio:5/4}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px}}
+  @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:8px 8px 24px}.frow{grid-template-columns:1fr;gap:6px}.ftop{display:grid;grid-template-columns:1fr 1fr}.ftop input[type=search]{grid-column:1/-1}.lc{position:static}.cal{aspect-ratio:auto;max-height:none;overflow:visible}header{padding:20px 12px 8px}footer{padding:0 12px 24px}.list{max-height:none}.sitefoot{grid-template-columns:1fr;gap:1rem;padding:1.25rem 12px 24px}.sitefoot>a:last-child{justify-self:start}.mapwrap{position:relative;top:auto;aspect-ratio:auto}.mapwrap>svg{height:auto;aspect-ratio:5/4}.legend{position:static;max-width:none;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px}}
 
   header{position:relative}
   .langs{position:absolute;right:32px;top:26px;display:flex;gap:4px}
@@ -345,6 +345,50 @@ if (EMBED) {
   .nl__cta a:hover{text-decoration:underline}
   .embed .nl{display:none}
   @media(max-width:760px){.nl{padding:0 16px}.nl__in{grid-template-columns:1fr;padding:20px}.nl .row{flex-direction:column}}
+
+  .fmore,.fab,.sheetbg{display:none}
+  .mgl{grid-template-columns:1fr}
+  .mr{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+  .mr:hover{border-color:var(--accent)}
+  .mr.mm0{opacity:.55}
+  .mrh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;font-size:14px}
+  .mrh b{text-transform:capitalize;font-weight:600}
+  .mrh span{color:var(--accent);font-weight:600;font-size:13px}
+  .mrs{display:grid;gap:2px}
+  .mrs i{height:12px;border-radius:2px;background:#EEF0F3}
+  .mrs i.h1{background:rgba(45,108,223,.25)}.mrs i.h2{background:rgba(45,108,223,.5)}.mrs i.h3{background:rgba(45,108,223,.75)}.mrs i.h4{background:var(--accent)}
+  html.embed .fab{display:none!important}
+  @media (max-width:900px){
+    .fbar{flex-direction:row;flex-wrap:wrap;gap:10px;padding:12px;min-width:0}
+    .ftop{display:contents}
+    .ftop input[type=search]{order:1;flex:1 1 0;min-width:0;width:auto;height:46px}
+    .fmore{order:2;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer}
+    .fmore[aria-expanded="true"]{border-color:var(--ink)}
+    .fmore b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;line-height:18px;text-align:center}
+    .ftypes{order:3;flex:0 0 100%;display:block;min-width:0;max-width:100%}
+    .ftypes .fh{display:none}
+    .ftypes .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+    .ftypes .filters::-webkit-scrollbar{display:none}
+    .ftypes .chip{flex:none;padding:9px 14px}
+    .ftop .sortrow{order:4;flex:1 1 calc(50% - 5px);display:none}
+    .fbar.open .ftop .sortrow{display:flex}
+    .ftop select{height:44px}
+    .fsens{order:5;flex:0 0 100%;display:none}
+    .fbar.open .fsens{display:grid}
+    .fsens .chip{padding:9px 14px}
+    .pbtn{font-size:13px;padding:8px 14px}
+    .legend{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:4px 16px;scrollbar-width:none}
+    .legend::-webkit-scrollbar{display:none}
+    .legend span{flex:none}
+    .zoom button{width:40px;height:40px}
+    .detail .close{width:40px;height:40px;font-size:26px;margin:-8px -8px 0 0}
+    .detail.on{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:58vh;overflow:auto;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.2);overscroll-behavior:contain}
+    .detail.on::before{content:"";display:block;width:42px;height:4px;border-radius:2px;background:#D6D9DE;margin:-12px auto 12px}
+    body.sheet .sheetbg{display:block;position:fixed;inset:0;background:rgba(17,19,21,.3);z-index:55}
+    .fab.on{display:inline-flex;position:fixed;right:14px;bottom:16px;z-index:40;align-items:center;height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+    body.sheet .fab{display:none}
+    .mk .hit{r:22px}.cl .hit{r:22px}
+  }
 </style>
 </head>
 <body>
@@ -362,12 +406,13 @@ if (EMBED) {
   <div class="fbar">
     <div class="frow ftop">
       <input type="search" id="q" data-i18n-ph="searchPh" data-i18n-aria="searchAria" placeholder="Cerca per nom o lloc…" aria-label="Cerca">
+      <button type="button" class="fmore" id="fmore" aria-expanded="false"><span data-i18n="fMore">Més filtres</span><b id="fmn" hidden></b></button>
       <label class="sortrow"><span data-i18n="ccLbl">Comunitat</span><select id="ccsel"></select></label>
       <label class="sortrow"><span data-i18n="dateLbl">Data</span><select id="datesel"></select></label>
       <label class="sortrow"><span data-i18n="distLbl">Distància</span><select id="distsel"></select></label>
     </div>
-    <div class="frow"><div class="fh" data-i18n="fTypes">Tipus de prova</div><div class="filters" id="filters"></div></div>
-    <div class="frow"><div class="fh"><span data-i18n="fSen">Senders al mapa</span><span class="fhs" data-i18n="fSenNote">(opcional · es dibuixen sobre el mapa)</span></div><div class="filters sfilters" id="sfilters" role="group" data-i18n-aria="sGroupAria" aria-label="Senders"></div></div>
+    <div class="frow ftypes"><div class="fh" data-i18n="fTypes">Tipus de prova</div><div class="filters" id="filters"></div></div>
+    <div class="frow fsens"><div class="fh"><span data-i18n="fSen">Senders al mapa</span><span class="fhs" data-i18n="fSenNote">(opcional · es dibuixen sobre el mapa)</span></div><div class="filters sfilters" id="sfilters" role="group" data-i18n-aria="sGroupAria" aria-label="Senders"></div></div>
   </div>
 
   <div class="lc">
@@ -401,6 +446,8 @@ if (EMBED) {
     <div class="list" id="list"></div>
   </aside>
 </main>
+<div class="sheetbg" id="sheetbg"></div>
+<button type="button" class="fab" id="fab" data-i18n="fFab">↑ Mapa i filtres</button>
 <dialog id="pdlg" aria-labelledby="pd-t">
   <div class="pdh"><h2 id="pd-t" data-i18n="prBtn">Proposa una cursa</h2><button type="button" class="pdx" id="pf-x" data-i18n-aria="prCancel" aria-label="Tanca">×</button></div>
   <form id="pform" novalidate data-api="https://api.joseptarrestoneu.com">
@@ -483,7 +530,7 @@ const I18N = {
     ccLbl: 'Comunitat', ccAll: 'Totes',
     dateLbl: 'Data', dAny: 'Qualsevol data', dMonth: 'Aquest mes', d3m: 'Pròxims 3 mesos', d6m: 'Pròxims 6 mesos', dLater: 'Més endavant', dNone: 'Sense data concreta', dPast: 'Edicions passades',
     recH: 'Recorreguts', recM: 'Modalitat', distLbl: 'Distància', kLt: 'Menys de {k} km', kAny: 'Qualsevol distància', kMid: '600–1.000 km', kGt1000: 'Més de 1.000 km',
-    fTypes: "Tipus de prova", fWhere: "On i quan", fSen: "Senders al mapa", fSenNote: "(opcional · es dibuixen sobre el mapa)", filtersLbl: "Filtres", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendari", calPrev: "Anterior", calNext: "Següent", calBack: "Any", calNoDate: "Sense data concreta", calEmpty: "Cap cursa amb data amb aquests filtres.", calMore: "+{n} més", calAll: "Afegeix tot al meu calendari", calAllHint: "Baixa un fitxer .ics amb les curses filtrades", calN: "{n} curses", calN1: "1 cursa", monthsLong: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"], dow: ["Dl","Dt","Dc","Dj","Dv","Ds","Dg"],
+    fMore: "Més filtres", fFab: "↑ Mapa i filtres", fTypes: "Tipus de prova", fWhere: "On i quan", fSen: "Senders al mapa", fSenNote: "(opcional · es dibuixen sobre el mapa)", filtersLbl: "Filtres", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendari", calPrev: "Anterior", calNext: "Següent", calBack: "Any", calNoDate: "Sense data concreta", calEmpty: "Cap cursa amb data amb aquests filtres.", calMore: "+{n} més", calAll: "Afegeix tot al meu calendari", calAllHint: "Baixa un fitxer .ics amb les curses filtrades", calN: "{n} curses", calN1: "1 cursa", monthsLong: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"], dow: ["Dl","Dt","Dc","Dj","Dv","Ds","Dg"],
     count: '{n} de {t} resultats', clear: 'Esborra els filtres', empty: 'Cap resultat amb aquests filtres.',
     noPoint: 'sense punt al mapa', brevet1: 'brevet', brevetN: 'brevets', clN: 'esdeveniments', langAria: 'Idioma',
     sGroup: 'Senders', sGroupAria: 'Capa de senders', sTypes: { gr: 'GR', pr: 'PR', e: 'Senders europeus', camino: 'Camins de Santiago', vv: 'Vies verdes' },
@@ -528,7 +575,7 @@ const I18N = {
     ccLbl: 'Comunidad', ccAll: 'Todas',
     dateLbl: 'Fecha', dAny: 'Cualquier fecha', dMonth: 'Este mes', d3m: 'Próximos 3 meses', d6m: 'Próximos 6 meses', dLater: 'Más adelante', dNone: 'Sin fecha concreta', dPast: 'Ediciones pasadas',
     recH: 'Recorridos', recM: 'Modalidad', distLbl: 'Distancia', kLt: 'Menos de {k} km', kAny: 'Cualquier distancia', kMid: '600–1.000 km', kGt1000: 'Más de 1.000 km',
-    fTypes: "Tipo de prueba", fWhere: "Dónde y cuándo", fSen: "Senderos en el mapa", fSenNote: "(opcional · se dibujan sobre el mapa)", filtersLbl: "Filtros", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendario", calPrev: "Anterior", calNext: "Siguiente", calBack: "Año", calNoDate: "Sin fecha concreta", calEmpty: "Ninguna carrera con fecha con estos filtros.", calMore: "+{n} más", calAll: "Añadir todo a mi calendario", calAllHint: "Descarga un archivo .ics con las carreras filtradas", calN: "{n} carreras", calN1: "1 carrera", monthsLong: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], dow: ["L","M","X","J","V","S","D"],
+    fMore: "Más filtros", fFab: "↑ Mapa y filtros", fTypes: "Tipo de prueba", fWhere: "Dónde y cuándo", fSen: "Senderos en el mapa", fSenNote: "(opcional · se dibujan sobre el mapa)", filtersLbl: "Filtros", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendario", calPrev: "Anterior", calNext: "Siguiente", calBack: "Año", calNoDate: "Sin fecha concreta", calEmpty: "Ninguna carrera con fecha con estos filtros.", calMore: "+{n} más", calAll: "Añadir todo a mi calendario", calAllHint: "Descarga un archivo .ics con las carreras filtradas", calN: "{n} carreras", calN1: "1 carrera", monthsLong: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], dow: ["L","M","X","J","V","S","D"],
     count: '{n} de {t} resultados', clear: 'Borrar filtros', empty: 'Ningún resultado con estos filtros.',
     noPoint: 'sin punto en el mapa', brevet1: 'brevet', brevetN: 'brevets', clN: 'eventos', langAria: 'Idioma',
     sGroup: 'Senderos', sGroupAria: 'Capa de senderos', sTypes: { gr: 'GR', pr: 'PR', e: 'Senderos europeos', camino: 'Caminos de Santiago', vv: 'Vías verdes' },
@@ -573,7 +620,7 @@ const I18N = {
     ccLbl: 'Region', ccAll: 'All',
     dateLbl: 'Date', dAny: 'Any date', dMonth: 'This month', d3m: 'Next 3 months', d6m: 'Next 6 months', dLater: 'Later', dNone: 'No fixed date', dPast: 'Past editions',
     recH: 'Routes', recM: 'Type', distLbl: 'Distance', kLt: 'Under {k} km', kAny: 'Any distance', kMid: '600–1,000 km', kGt1000: 'Over 1,000 km',
-    fTypes: "Type of event", fWhere: "Where and when", fSen: "Trails on the map", fSenNote: "(optional · drawn over the map)", filtersLbl: "Filters", viewAria: "View", viewList: "Map", viewCal: "Calendar", calPrev: "Previous", calNext: "Next", calBack: "Year", calNoDate: "No specific date", calEmpty: "No dated race with these filters.", calMore: "+{n} more", calAll: "Add everything to my calendar", calAllHint: "Download an .ics file with the filtered races", calN: "{n} races", calN1: "1 race", monthsLong: ["January","February","March","April","May","June","July","August","September","October","November","December"], dow: ["Mo","Tu","We","Th","Fr","Sa","Su"],
+    fMore: "More filters", fFab: "↑ Map and filters", fTypes: "Type of event", fWhere: "Where and when", fSen: "Trails on the map", fSenNote: "(optional · drawn over the map)", filtersLbl: "Filters", viewAria: "View", viewList: "Map", viewCal: "Calendar", calPrev: "Previous", calNext: "Next", calBack: "Year", calNoDate: "No specific date", calEmpty: "No dated race with these filters.", calMore: "+{n} more", calAll: "Add everything to my calendar", calAllHint: "Download an .ics file with the filtered races", calN: "{n} races", calN1: "1 race", monthsLong: ["January","February","March","April","May","June","July","August","September","October","November","December"], dow: ["Mo","Tu","We","Th","Fr","Sa","Su"],
     count: '{n} of {t} results', clear: 'Clear filters', empty: 'No results with these filters.',
     noPoint: 'not on the map', brevet1: 'brevet', brevetN: 'brevets', clN: 'events', langAria: 'Language',
     sGroup: 'Trails', sGroupAria: 'Trails layer', sTypes: { gr: 'GR', pr: 'PR', e: 'European paths', camino: 'Camino de Santiago routes', vv: 'Greenways' },
@@ -986,7 +1033,6 @@ function selectS(id, center) {
   const s = SEN && SEN.find((x) => x.id === id); if (!s) return;
   state.sel = null; state.ssel = id; fitBB(s.bb, 40, 8);
   renderDetail(); render(); writeHash();
-  if (window.innerWidth <= 900) document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function renderSenderDetail(s) {
   const d = document.getElementById('detail');
@@ -1039,7 +1085,8 @@ function place() {
 }
 // Agrupa els punts que queden massa a prop a la pantalla en un sol cercle amb el nombre d'esdeveniments
 function layout() {
-  const s = Math.max(.35, 1 / Math.pow(k(), .85));
+  const MS = window.innerWidth <= 900 ? 1.4 : 1;
+  const s = Math.max(.35, 1 / Math.pow(k(), .85)) * MS;
   gm.querySelectorAll('.cl').forEach((n) => n.remove());
   const r = svg.getBoundingClientRect();
   const sx = r.width / vb.w, sy = r.height / vb.h;
@@ -1055,7 +1102,7 @@ function layout() {
   items.forEach((a) => {
     if (used.has(a)) return;
     const grp = [a]; used.add(a);
-    items.forEach((b) => { if (!used.has(b) && Math.hypot((a.x - b.x) * sx, (a.y - b.y) * sy) < 16) { grp.push(b); used.add(b); } });
+    items.forEach((b) => { if (!used.has(b) && Math.hypot((a.x - b.x) * sx, (a.y - b.y) * sy) < 16 * MS) { grp.push(b); used.add(b); } });
     if (grp.length > 1) makeCluster(grp, s);
   });
 }
@@ -1176,6 +1223,7 @@ function render() {
   EV.forEach((e) => { if (!e.el) return; e.el.classList.toggle('dim', !e._vis); e.el.classList.toggle('sel', e.id === state.sel); });
   document.getElementById('count').textContent = t('count', { n: vis.length, t: EV.length }) + senCountText();
   document.getElementById('clear').hidden = !filtersActive();
+  updateFmore();
   renderSenders();
   layout();
   if (!vis.length) { list.innerHTML = state.sen.size && SEN && SEN.some(senVisible) ? '' : `<div class="empty">${esc(t('empty'))}</div>`; renderSenderList(list); return; }
@@ -1259,7 +1307,6 @@ function select(id, center) {
   renderDetail();
   if (center && e.x != null) { if (k() < 2) { vb.w = W0 / 2.2; vb.h = H0 / 2.2; } vb.x = e.x - vb.w / 2; vb.y = e.y - vb.h / 2; clamp(); svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
   render(); writeHash();
-  if (window.innerWidth <= 900 && !center) document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function dropHiddenSelection() {
   const sel = state.sel && EV.find((x) => x.id === state.sel);
@@ -1287,6 +1334,42 @@ function fitList() {
 }
 if (window.ResizeObserver) { const ro = new ResizeObserver(fitList); ro.observe(lcEl); ro.observe(asideEl); }
 addEventListener('resize', fitList); fitList();
+
+/* ---------- mòbil: filtres plegables, fitxa com a panell inferior, botó flotant ---------- */
+const fbarEl = document.querySelector('.fbar'), fmoreEl = document.getElementById('fmore'), fmnEl = document.getElementById('fmn');
+const detailEl = document.getElementById('detail'), fabEl = document.getElementById('fab');
+const MQ = window.matchMedia ? window.matchMedia('(max-width: 900px)') : { matches: false };
+let fmSeen = false;
+function updateFmore() {
+  const n = state.sen.size + (state.cc ? 1 : 0) + (state.date ? 1 : 0) + (state.dist ? 1 : 0);
+  fmnEl.hidden = !n; fmnEl.textContent = n;
+  if (!fmSeen) { fmSeen = true; if (n) { fbarEl.classList.add('open'); fmoreEl.setAttribute('aria-expanded', 'true'); } }
+}
+fmoreEl.addEventListener('click', () => { const o = fbarEl.classList.toggle('open'); fmoreEl.setAttribute('aria-expanded', String(o)); });
+function syncSheet() {
+  const on = MQ.matches && detailEl.classList.contains('on');
+  if (on && !document.body.classList.contains('sheet')) detailEl.scrollTop = 0;
+  document.body.classList.toggle('sheet', on);
+}
+new MutationObserver(syncSheet).observe(detailEl, { attributes: true, attributeFilter: ['class'] });
+if (MQ.addEventListener) MQ.addEventListener('change', () => { syncSheet(); layout(); });
+const closeSheet = () => { const c = detailEl.querySelector('.close'); if (c) c.click(); };
+document.getElementById('sheetbg').addEventListener('click', closeSheet);
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && document.body.classList.contains('sheet')) closeSheet(); });
+(function () {
+  let y0 = null, dy = 0;
+  detailEl.addEventListener('touchstart', (ev) => { y0 = MQ.matches && detailEl.scrollTop <= 0 ? ev.touches[0].clientY : null; dy = 0; detailEl.style.transition = 'none'; }, { passive: true });
+  detailEl.addEventListener('touchmove', (ev) => { if (y0 === null) return; dy = ev.touches[0].clientY - y0; if (dy > 0) detailEl.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+  detailEl.addEventListener('touchend', () => {
+    detailEl.style.transition = ''; detailEl.style.transform = '';
+    if (y0 !== null && dy > 90) closeSheet();
+    y0 = null; dy = 0;
+  });
+})();
+function syncFab() { fabEl.classList.toggle('on', MQ.matches && window.scrollY > lcEl.offsetTop + lcEl.offsetHeight - 40); }
+addEventListener('scroll', syncFab, { passive: true });
+fabEl.addEventListener('click', () => { fbarEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+addEventListener('resize', () => { layout(); syncFab(); });
 
 /* ---------- vista de calendari ---------- */
 const CAL = { y: null, m: null, day: '' }; // y: primer dia del primer mes de la finestra anual; m: primer dia del mes obert (o null); day: 'AAAA-MM-DD' seleccionat
@@ -1345,19 +1428,22 @@ function renderCal() {
     const y0 = CAL.y, endY = new Date(y0.getFullYear(), y0.getMonth() + 11, 1);
     const title = M[y0.getMonth()] + ' ' + y0.getFullYear() + ' – ' + M[endY.getMonth()] + ' ' + endY.getFullYear();
     h += head(title, -12, 12, y0 > first, addMonths(y0, 12) <= last, false);
-    h += '<div class="mgrid">';
+    const mob = calMQ.matches;
+    h += mob ? '<div class="mgrid mgl">' : '<div class="mgrid">';
     for (let i = 0; i < 12; i++) {
       const m0 = new Date(y0.getFullYear(), y0.getMonth() + i, 1);
       const dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
       const off = (m0.getDay() + 6) % 7;
-      const evs = new Set(); let cells = '';
+      const evs = new Set(); let cells = '', strip = '';
       for (let b = 0; b < off; b++) cells += '<i class="bl"></i>';
       for (let dd = 1; dd <= dim; dd++) {
         const arr = byDay.get(mkey(m0) + '-' + pad2(dd)) || [];
         arr.forEach((it) => evs.add(it.e.id));
         const n = arr.length;
-        cells += `<i class="${n ? 'h' + (n >= 7 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : 1) : ''}">${dd}</i>`;
+        const hc = n ? 'h' + (n >= 7 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : 1) : '';
+        cells += `<i class="${hc}">${dd}</i>`; strip += `<i class="${hc}"></i>`;
       }
+      if (mob) { h += `<button type="button" class="mr${evs.size ? '' : ' mm0'}" data-m="${mkey(m0)}" aria-label="${esc(M[m0.getMonth()] + ' ' + m0.getFullYear() + ': ' + nEv(evs.size))}"><span class="mrh"><b>${esc(M[m0.getMonth()])}</b><span>${evs.size ? esc(nEv(evs.size)) : ''}</span></span><span class="mrs" style="grid-template-columns:repeat(${dim},1fr)">${strip}</span></button>`; continue; }
       h += `<button type="button" class="mm${evs.size ? '' : ' mm0'}" data-m="${mkey(m0)}" aria-label="${esc(M[m0.getMonth()] + ' ' + m0.getFullYear() + ': ' + nEv(evs.size))}"><span class="mmh"><b>${esc(M[m0.getMonth()])}</b><span>${evs.size || ''}</span></span><span class="mmg">${cells}</span></button>`;
     }
     h += '</div>';
