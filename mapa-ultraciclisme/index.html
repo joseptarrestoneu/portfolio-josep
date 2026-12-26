@@ -387,14 +387,34 @@ if (EMBED) {
   body.m .fbfoot{display:flex;position:sticky;bottom:0;margin-top:auto;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
   body.m .fbok{flex:1;height:50px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
   body.m .fbclr{height:50px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+  .mpropose{display:none}
+  .mmon{margin-bottom:24px}
+  .mmon h3{margin:0 0 8px;font:600 17px 'Space Grotesk',sans-serif;text-transform:capitalize}
+  .mwk,.mgd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .mdw{text-align:center;font:600 11px Inter,sans-serif;color:var(--grey);padding:2px 0 4px}
+  .md{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;padding:5px 2px 4px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 14px Inter,sans-serif;color:var(--grey);cursor:default}
+  .md.bl{border-color:transparent;background:none}
+  .md.has{color:var(--ink);font-weight:700;cursor:pointer}
+  .md.today{border-color:var(--accent)}
+  .md.sel{background:#F1F5FD;border-color:var(--accent)}
+  .mb{display:block;width:78%;height:5px;border-radius:3px;background:var(--grey)}
+  .mb.ct-carretera,.mb.ct-mixt{background:var(--accent)}
+  .mb.ct-gravel{background:var(--ink)}
+  .mb.ct-brevet{background:#8A8F98}
+  .mb.ct-etapes,.mb.ct-ruta{background:#C2C6CD}
+  .mmo2{font:600 10px Inter,sans-serif;color:var(--accent);line-height:1}
+  body.m .mpropose{display:flex;justify-content:center;padding:4px 12px 20px}
+  body.m[data-mtab="map"] .mpropose{display:none}
+  body.m .propose{position:static;margin:0}
+  body.m .pbtn{font-size:14px;padding:11px 22px}
+  body.m .legend{flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px 14px;padding:8px 12px;font-size:11.5px}
   /* pestanyes */
   body.m[data-mtab="list"] .lc{display:none}
   body.m[data-mtab="map"] aside>:not(.detail),body.m[data-mtab="cal"] aside>:not(.detail){display:none}
   body.m .lc{position:static}
   body.m[data-mtab="map"] .mapwrap{display:flex;flex-direction:column;aspect-ratio:auto;height:calc(100dvh - 150px - env(safe-area-inset-bottom));min-height:360px}
   body.m[data-mtab="map"] .mapwrap>svg{flex:1;min-height:0;height:auto;aspect-ratio:auto}
-  body.m .legend{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:4px 16px;scrollbar-width:none}
-  body.m .legend::-webkit-scrollbar{display:none}
+  body.m .legend{display:flex}
   body.m .legend span{flex:none}
   body.m .zoom button{width:42px;height:42px}
   body.m .mk .hit,body.m .cl .hit{r:22px}
@@ -471,6 +491,7 @@ if (EMBED) {
     <div class="list" id="list"></div>
   </aside>
 </main>
+<div class="mpropose" id="mpropose"></div>
 <div class="sheetbg" id="sheetbg"></div>
 <nav class="mtabs" id="mtabs" data-i18n-aria="viewAria" aria-label="Vista"><button type="button" data-mtab="list" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-i18n="tabList">Llista</span></button><button type="button" data-mtab="map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="tabMap">Mapa</span></button><button type="button" data-mtab="cal" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i18n="tabCal">Calendari</span></button></nav>
 <dialog id="pdlg" aria-labelledby="pd-t">
@@ -1380,10 +1401,16 @@ function placeQ() {
   const top = document.querySelector('.ftop'), mt = document.getElementById('mtopq');
   if (isM()) { if (qEl.parentNode !== mt) mt.appendChild(qEl); } else if (qEl.parentNode !== top) top.insertBefore(qEl, top.firstChild);
 }
+const proposeEl = document.querySelector('.propose'), proposeHome = proposeEl.parentNode, proposeNext = proposeEl.nextSibling;
+function placeProp() {
+  if (isM()) { const mp = document.getElementById('mpropose'); if (proposeEl.parentNode !== mp) mp.appendChild(proposeEl); }
+  else if (proposeEl.parentNode !== proposeHome) proposeHome.insertBefore(proposeEl, proposeNext);
+}
 function applyM() {
   document.body.classList.toggle('m', MQ.matches && !EMBED);
   if (!isM()) { fbarEl.classList.remove('open'); document.body.classList.remove('fopen'); }
-  placeQ(); syncSheet(); layout();
+  placeQ(); placeProp(); syncSheet(); layout();
+  if (state.view === 'cal' && typeof renderCal === 'function') renderCal();
 }
 function openF(o) { fbarEl.classList.toggle('open', o); document.body.classList.toggle('fopen', o); if (o) fbarEl.scrollTop = 0; }
 function updateFmore() {
@@ -1469,6 +1496,24 @@ function renderCal() {
   let h = '';
   if (!dated.size) {
     h = `<div class="empty">${esc(t('calEmpty'))}</div>`;
+  } else if (isM() || calMQ.matches) {
+    // mòbil: calendari normal, mesos sencers un darrere l'altre (scroll)
+    const n12 = Math.min(14, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth() + 1);
+    const wk = DW.map((x) => `<span class="mdw">${esc(x)}</span>`).join('');
+    for (let i = 0; i < n12; i++) {
+      const m0 = new Date(first.getFullYear(), first.getMonth() + i, 1), dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate(), off = (m0.getDay() + 6) % 7;
+      let cells = '';
+      for (let b = 0; b < off; b++) cells += '<i class="md bl"></i>';
+      for (let dd = 1; dd <= dim; dd++) {
+        const k = mkey(m0) + '-' + pad2(dd), arr = byDay.get(k) || [];
+        const bars = arr.slice(0, 3).map((it) => `<span class="mb ct-${esc(it.e.tipus)}"></span>`).join('') + (arr.length > 3 ? `<span class="mmo2">+${arr.length - 3}</span>` : '');
+        cells += `<button type="button" class="md${arr.length ? ' has' : ''}${dkey(TODAY) === k ? ' today' : ''}${CAL.day === k ? ' sel' : ''}"${arr.length ? ` data-day="${k}"` : ' tabindex="-1"'}><span class="mdn">${dd}</span>${bars}</button>`;
+      }
+      h += `<section class="mmon"><h3>${esc(M[m0.getMonth()] + ' ' + m0.getFullYear())}</h3><div class="mwk">${wk}</div><div class="mgd">${cells}</div>`;
+      const sel = CAL.day && CAL.day.slice(0, 7) === mkey(m0) && byDay.get(CAL.day);
+      if (sel) { const [yy, mm, d2] = CAL.day.split('-').map(Number); h += `<div class="dlist"><h4>${esc(d2 + ' ' + M[mm - 1] + ' ' + yy)}</h4>${calItems(sel)}</div>`; }
+      h += '</section>';
+    }
   } else if (!CAL.m) {
     // vista anual: 12 mesos en miniatura
     const y0 = CAL.y, endY = new Date(y0.getFullYear(), y0.getMonth() + 11, 1);
