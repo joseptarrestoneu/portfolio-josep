@@ -125,7 +125,8 @@ if (EMBED) {
   .note{font-size:12px;color:var(--grey);margin-top:8px}
   .detail .close{float:right;border:0;background:none;color:var(--grey);font-size:20px;cursor:pointer;line-height:1}
   .badge{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent)}
-  .list{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:620px;padding-right:2px}
+  .list{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:620px;padding:0 4px 28px 0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+  .list::-webkit-scrollbar{width:8px}.list::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}.list::-webkit-scrollbar-button{display:none}@supports (-moz-appearance:none){.list{scrollbar-width:thin;scrollbar-color:var(--grey) transparent}}
   .item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
   .item:hover,.item.sel{border-color:var(--accent)}
   .item .n{font-weight:600;font-size:14px}
@@ -1193,6 +1194,17 @@ function setLang(l) {
   try { localStorage.setItem('mapa-lang', l); } catch (err) { /* sense emmagatzematge */ }
   applyLang(); renderDetail(); render(); writeHash();
 }
+
+/* El llistat ocupa l'alçada que queda fins al final del mapa, perquè les dues columnes acabin alineades (a pantalla ampla) */
+const asideEl = document.querySelector('aside'), mapEl = document.getElementById('mapwrap'), listEl = document.getElementById('list');
+function fitList() {
+  if (window.innerWidth <= 900 || document.documentElement.classList.contains('embed')) { if (listEl.style.maxHeight) listEl.style.maxHeight = ''; return; }
+  const off = listEl.getBoundingClientRect().top - asideEl.getBoundingClientRect().top;
+  const h = Math.max(260, Math.round(mapEl.offsetHeight - off));
+  if (listEl.style.maxHeight !== h + 'px') listEl.style.maxHeight = h + 'px';
+}
+if (window.ResizeObserver) { const ro = new ResizeObserver(fitList); ro.observe(mapEl); ro.observe(asideEl); }
+addEventListener('resize', fitList); fitList();
 
 /* ---------- esdeveniments ---------- */
 qEl.addEventListener('input', (ev) => { state.q = ev.target.value.trim().toLowerCase(); afterFilter(); });
