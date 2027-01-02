@@ -221,6 +221,24 @@ if (EMBED) {
   .favb svg{width:16px;height:16px}
   .favb:hover{border-color:#E5484D;color:#E5484D}
   .favb[aria-pressed=true]{border-color:#E5484D}
+  .favrow{width:28px;height:28px;flex:none}
+  .favrow svg{width:16px;height:16px}
+  .favd{margin:14px 0 6px}
+  .favdl{display:block;font:600 12.5px Inter,sans-serif;color:var(--grey);margin-bottom:6px}
+  .favchips{display:flex;flex-wrap:wrap;gap:6px}
+  .favchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 13px Inter,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+  .favchip svg{width:14px;height:14px;color:#AEB3BB}
+  .favchip path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+  .favchip:hover{border-color:#E5484D}
+  .favchip[aria-pressed=true]{border-color:#E5484D;background:#FDECEC;color:#B4232B}
+  .favchip[aria-pressed=true] svg{color:#E5484D}
+  .favchip[aria-pressed=true] path{fill:currentColor}
+  .favchip:focus-visible,.favdone:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .favpop{position:fixed;z-index:95;width:min(320px,calc(100vw - 16px));max-height:min(70vh,420px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(17,19,21,.18)}
+  .favpt{font:600 13px Inter,sans-serif;margin:0 0 8px}
+  .favdone{display:none;margin-top:12px;width:100%;border:0;border-radius:10px;background:var(--ink);color:#fff;font:600 14px Inter,sans-serif;padding:11px}
+  .sopts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .sopt{font:600 11.5px Inter,sans-serif;color:#3a3e44;background:#F1F2F4;border-radius:999px;padding:3px 9px}
   .mk .hrt{display:none;pointer-events:none}
   .mk.fav .hrt{display:block}
   .hrt circle{fill:#fff;stroke:#E5484D;stroke-width:1;vector-effect:non-scaling-stroke}
@@ -254,7 +272,7 @@ if (EMBED) {
   .sbar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
   body.season main,body.season .mtop,body.season .mtabs,body.season header>:not(.langs){display:none!important}
   body.season header{min-height:60px;padding-top:18px}
-  html.embed .fav,html.embed .favb,html.embed .seasonbtn,html.embed .mseason,html.embed .spage,html.embed .mk .hrt{display:none!important}
+  html.embed .fav,html.embed .favb,html.embed .favd,html.embed .favpop,html.embed .seasonbtn,html.embed .mseason,html.embed .spage,html.embed .mk .hrt{display:none!important}
   footer{max-width:1400px;margin:0 auto;padding:0 32px 32px;color:var(--grey);font-size:12.5px}
   .about summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 0;color:var(--grey);font-weight:500;list-style:none}
   .about summary::-webkit-details-marker{display:none}
@@ -458,6 +476,11 @@ if (EMBED) {
   body.m .mseason .seasonn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 5px}
   body.m .itemw .item{padding-right:50px}
   body.m .fav{width:40px;height:40px}
+  body.m .favrow{width:36px;height:36px}
+  body.m .favchip{padding:10px 14px;font-size:14px}
+  body.m .favpop{left:8px!important;right:8px;top:auto!important;width:auto;bottom:calc(72px + env(safe-area-inset-bottom));max-height:60vh}
+  body.m.season .favpop{bottom:calc(16px + env(safe-area-inset-bottom))}
+  body.m .favdone{display:block}
   body.m .itemw .fav{right:4px}
   body.m .spage{padding:4px 12px 24px}
   body.m.season{padding-bottom:0}
@@ -634,7 +657,7 @@ const I18N = {
     ccLbl: 'Comunitat', ccAll: 'Totes',
     dateLbl: 'Data', dAny: 'Qualsevol data', dMonth: 'Aquest mes', d3m: 'Pròxims 3 mesos', d6m: 'Pròxims 6 mesos', dLater: 'Més endavant', dNone: 'Sense data concreta', dPast: 'Edicions passades',
     recH: 'Recorreguts', recM: 'Modalitat', distLbl: 'Distància', kLt: 'Menys de {k} km', kAny: 'Qualsevol distància', kMid: '600–1.000 km', kGt1000: 'Més de 1.000 km',
-    fTitle: "Filtres", fShow: "Mostra {n} resultats", tabPropose: "Proposa", favOnLbl: "Desa «{n}» a la meva temporada", favOffLbl: "Treu «{n}» de la meva temporada", favDetOff: "Desa a la meva temporada", favDetOn: "Desada a la meva temporada", seasonBtn: "La meva temporada", seasonBack: "← Torna al mapa", seasonIntro: "Les curses que has desat amb el ❤️. Es guarden només en aquest navegador: si canvies de dispositiu o n'esborres les dades, no hi seran.", seasonEmpty: "Encara no has desat cap cursa. Toca el ❤️ de qualsevol cursa de la llista, del detall o del mapa i apareixerà aquí.", seasonUp: "Properes", seasonTbc: "Sense data concreta", seasonPast: "Passades", seasonIcs: "Afegeix la meva temporada al calendari", tabList: "Llista", tabMap: "Mapa", tabCal: "Calendari", toMap: "Veure al mapa", fMore: "Més filtres", fFab: "↑ Mapa i filtres", fTypes: "Tipus de prova", fWhere: "On i quan", fSen: "Senders al mapa", fSenNote: "(opcional · es dibuixen sobre el mapa)", filtersLbl: "Filtres", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendari", calPrev: "Anterior", calNext: "Següent", calBack: "Any", calNoDate: "Sense data concreta", calEmpty: "Cap cursa amb data amb aquests filtres.", calMore: "+{n} més", calAll: "Afegeix tot al meu calendari", calAllHint: "Baixa un fitxer .ics amb les curses filtrades", calN: "{n} curses", calN1: "1 cursa", monthsLong: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"], dow: ["Dl","Dt","Dc","Dj","Dv","Ds","Dg"],
+    fTitle: "Filtres", fShow: "Mostra {n} resultats", tabPropose: "Proposa", favOnLbl: "Desa «{n}» a la meva temporada", favOffLbl: "Treu «{n}» de la meva temporada", favDetOff: "Desa a la meva temporada", favDetOn: "Desada a la meva temporada", seasonBtn: "La meva temporada", favPick: "Quines distàncies vols desar?", favDetLbl: "Desa a la meva temporada:", favDone: "Fet", seasonBack: "← Torna al mapa", seasonIntro: "Les curses que has desat amb el ❤️. Es guarden només en aquest navegador: si canvies de dispositiu o n'esborres les dades, no hi seran.", seasonEmpty: "Encara no has desat cap cursa. Toca el ❤️ de qualsevol cursa de la llista, del detall o del mapa i apareixerà aquí.", seasonUp: "Properes", seasonTbc: "Sense data concreta", seasonPast: "Passades", seasonIcs: "Afegeix la meva temporada al calendari", tabList: "Llista", tabMap: "Mapa", tabCal: "Calendari", toMap: "Veure al mapa", fMore: "Més filtres", fFab: "↑ Mapa i filtres", fTypes: "Tipus de prova", fWhere: "On i quan", fSen: "Senders al mapa", fSenNote: "(opcional · es dibuixen sobre el mapa)", filtersLbl: "Filtres", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendari", calPrev: "Anterior", calNext: "Següent", calBack: "Any", calNoDate: "Sense data concreta", calEmpty: "Cap cursa amb data amb aquests filtres.", calMore: "+{n} més", calAll: "Afegeix tot al meu calendari", calAllHint: "Baixa un fitxer .ics amb les curses filtrades", calN: "{n} curses", calN1: "1 cursa", monthsLong: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"], dow: ["Dl","Dt","Dc","Dj","Dv","Ds","Dg"],
     count: '{n} de {t} resultats', clear: 'Esborra els filtres', empty: 'Cap resultat amb aquests filtres.',
     noPoint: 'sense punt al mapa', brevet1: 'brevet', brevetN: 'brevets', clN: 'esdeveniments', langAria: 'Idioma',
     sGroup: 'Senders', sGroupAria: 'Capa de senders', sTypes: { gr: 'GR', pr: 'PR', e: 'Senders europeus', camino: 'Camins de Santiago', vv: 'Vies verdes' },
@@ -679,7 +702,7 @@ const I18N = {
     ccLbl: 'Comunidad', ccAll: 'Todas',
     dateLbl: 'Fecha', dAny: 'Cualquier fecha', dMonth: 'Este mes', d3m: 'Próximos 3 meses', d6m: 'Próximos 6 meses', dLater: 'Más adelante', dNone: 'Sin fecha concreta', dPast: 'Ediciones pasadas',
     recH: 'Recorridos', recM: 'Modalidad', distLbl: 'Distancia', kLt: 'Menos de {k} km', kAny: 'Cualquier distancia', kMid: '600–1.000 km', kGt1000: 'Más de 1.000 km',
-    fTitle: "Filtros", fShow: "Mostrar {n} resultados", tabPropose: "Propón", favOnLbl: "Guardar «{n}» en mi temporada", favOffLbl: "Quitar «{n}» de mi temporada", favDetOff: "Guardar en mi temporada", favDetOn: "Guardada en mi temporada", seasonBtn: "Mi temporada", seasonBack: "← Volver al mapa", seasonIntro: "Las carreras que has guardado con el ❤️. Se guardan solo en este navegador: si cambias de dispositivo o borras sus datos, no estarán.", seasonEmpty: "Todavía no has guardado ninguna carrera. Toca el ❤️ de cualquier carrera de la lista, del detalle o del mapa y aparecerá aquí.", seasonUp: "Próximas", seasonTbc: "Sin fecha concreta", seasonPast: "Pasadas", seasonIcs: "Añadir mi temporada al calendario", tabList: "Lista", tabMap: "Mapa", tabCal: "Calendario", toMap: "Ver en el mapa", fMore: "Más filtros", fFab: "↑ Mapa y filtros", fTypes: "Tipo de prueba", fWhere: "Dónde y cuándo", fSen: "Senderos en el mapa", fSenNote: "(opcional · se dibujan sobre el mapa)", filtersLbl: "Filtros", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendario", calPrev: "Anterior", calNext: "Siguiente", calBack: "Año", calNoDate: "Sin fecha concreta", calEmpty: "Ninguna carrera con fecha con estos filtros.", calMore: "+{n} más", calAll: "Añadir todo a mi calendario", calAllHint: "Descarga un archivo .ics con las carreras filtradas", calN: "{n} carreras", calN1: "1 carrera", monthsLong: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], dow: ["L","M","X","J","V","S","D"],
+    fTitle: "Filtros", fShow: "Mostrar {n} resultados", tabPropose: "Propón", favOnLbl: "Guardar «{n}» en mi temporada", favOffLbl: "Quitar «{n}» de mi temporada", favDetOff: "Guardar en mi temporada", favDetOn: "Guardada en mi temporada", seasonBtn: "Mi temporada", favPick: "¿Qué distancias quieres guardar?", favDetLbl: "Guardar en mi temporada:", favDone: "Hecho", seasonBack: "← Volver al mapa", seasonIntro: "Las carreras que has guardado con el ❤️. Se guardan solo en este navegador: si cambias de dispositivo o borras sus datos, no estarán.", seasonEmpty: "Todavía no has guardado ninguna carrera. Toca el ❤️ de cualquier carrera de la lista, del detalle o del mapa y aparecerá aquí.", seasonUp: "Próximas", seasonTbc: "Sin fecha concreta", seasonPast: "Pasadas", seasonIcs: "Añadir mi temporada al calendario", tabList: "Lista", tabMap: "Mapa", tabCal: "Calendario", toMap: "Ver en el mapa", fMore: "Más filtros", fFab: "↑ Mapa y filtros", fTypes: "Tipo de prueba", fWhere: "Dónde y cuándo", fSen: "Senderos en el mapa", fSenNote: "(opcional · se dibujan sobre el mapa)", filtersLbl: "Filtros", viewAria: "Vista", viewList: "Mapa", viewCal: "Calendario", calPrev: "Anterior", calNext: "Siguiente", calBack: "Año", calNoDate: "Sin fecha concreta", calEmpty: "Ninguna carrera con fecha con estos filtros.", calMore: "+{n} más", calAll: "Añadir todo a mi calendario", calAllHint: "Descarga un archivo .ics con las carreras filtradas", calN: "{n} carreras", calN1: "1 carrera", monthsLong: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], dow: ["L","M","X","J","V","S","D"],
     count: '{n} de {t} resultados', clear: 'Borrar filtros', empty: 'Ningún resultado con estos filtros.',
     noPoint: 'sin punto en el mapa', brevet1: 'brevet', brevetN: 'brevets', clN: 'eventos', langAria: 'Idioma',
     sGroup: 'Senderos', sGroupAria: 'Capa de senderos', sTypes: { gr: 'GR', pr: 'PR', e: 'Senderos europeos', camino: 'Caminos de Santiago', vv: 'Vías verdes' },
@@ -724,7 +747,7 @@ const I18N = {
     ccLbl: 'Region', ccAll: 'All',
     dateLbl: 'Date', dAny: 'Any date', dMonth: 'This month', d3m: 'Next 3 months', d6m: 'Next 6 months', dLater: 'Later', dNone: 'No fixed date', dPast: 'Past editions',
     recH: 'Routes', recM: 'Type', distLbl: 'Distance', kLt: 'Under {k} km', kAny: 'Any distance', kMid: '600–1,000 km', kGt1000: 'Over 1,000 km',
-    fTitle: "Filters", fShow: "Show {n} results", tabPropose: "Suggest", favOnLbl: "Save “{n}” to my season", favOffLbl: "Remove “{n}” from my season", favDetOff: "Save to my season", favDetOn: "Saved to my season", seasonBtn: "My season", seasonBack: "← Back to the map", seasonIntro: "The races you saved with the ❤️. They are stored only in this browser: if you switch devices or clear its data, they will be gone.", seasonEmpty: "You haven't saved any race yet. Tap the ❤️ on any race in the list, the detail or the map and it will show up here.", seasonUp: "Upcoming", seasonTbc: "No exact date", seasonPast: "Past", seasonIcs: "Add my season to my calendar", tabList: "List", tabMap: "Map", tabCal: "Calendar", toMap: "View on map", fMore: "More filters", fFab: "↑ Map and filters", fTypes: "Type of event", fWhere: "Where and when", fSen: "Trails on the map", fSenNote: "(optional · drawn over the map)", filtersLbl: "Filters", viewAria: "View", viewList: "Map", viewCal: "Calendar", calPrev: "Previous", calNext: "Next", calBack: "Year", calNoDate: "No specific date", calEmpty: "No dated race with these filters.", calMore: "+{n} more", calAll: "Add everything to my calendar", calAllHint: "Download an .ics file with the filtered races", calN: "{n} races", calN1: "1 race", monthsLong: ["January","February","March","April","May","June","July","August","September","October","November","December"], dow: ["Mo","Tu","We","Th","Fr","Sa","Su"],
+    fTitle: "Filters", fShow: "Show {n} results", tabPropose: "Suggest", favOnLbl: "Save “{n}” to my season", favOffLbl: "Remove “{n}” from my season", favDetOff: "Save to my season", favDetOn: "Saved to my season", seasonBtn: "My season", favPick: "Which distances do you want to save?", favDetLbl: "Save to my season:", favDone: "Done", seasonBack: "← Back to the map", seasonIntro: "The races you saved with the ❤️. They are stored only in this browser: if you switch devices or clear its data, they will be gone.", seasonEmpty: "You haven't saved any race yet. Tap the ❤️ on any race in the list, the detail or the map and it will show up here.", seasonUp: "Upcoming", seasonTbc: "No exact date", seasonPast: "Past", seasonIcs: "Add my season to my calendar", tabList: "List", tabMap: "Map", tabCal: "Calendar", toMap: "View on map", fMore: "More filters", fFab: "↑ Map and filters", fTypes: "Type of event", fWhere: "Where and when", fSen: "Trails on the map", fSenNote: "(optional · drawn over the map)", filtersLbl: "Filters", viewAria: "View", viewList: "Map", viewCal: "Calendar", calPrev: "Previous", calNext: "Next", calBack: "Year", calNoDate: "No specific date", calEmpty: "No dated race with these filters.", calMore: "+{n} more", calAll: "Add everything to my calendar", calAllHint: "Download an .ics file with the filtered races", calN: "{n} races", calN1: "1 race", monthsLong: ["January","February","March","April","May","June","July","August","September","October","November","December"], dow: ["Mo","Tu","We","Th","Fr","Sa","Su"],
     count: '{n} of {t} results', clear: 'Clear filters', empty: 'No results with these filters.',
     noPoint: 'not on the map', brevet1: 'brevet', brevetN: 'brevets', clN: 'events', langAria: 'Language',
     sGroup: 'Trails', sGroupAria: 'Trails layer', sTypes: { gr: 'GR', pr: 'PR', e: 'European paths', camino: 'Camino de Santiago routes', vv: 'Greenways' },
@@ -885,7 +908,7 @@ function icsFold(line) {
   return out + cur;
 }
 // only: índex d'una sortida de brevet concreta (si no, s'exporten totes les que queden)
-function buildICS(e, only) {
+function buildICS(e, only, pred) {
   const pad = (n) => String(n).padStart(2, '0');
   const ymd = (d) => '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -898,7 +921,7 @@ function buildICS(e, only) {
   else if (tent) parts.push(t('dc'));
   parts.push(e.url, foot);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Josep Tarres//Mapa de l ultraciclisme//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
-  icsDays(e).filter((d) => only === undefined || d.i === only).forEach((d) => {
+  icsDays(e).filter((d) => only === undefined || d.i === only).filter((d) => !pred || pred(d)).forEach((d) => {
     let summary = e.nom + (d.label ? ' – ' + d.label : ''), desc = parts, url = e.url, uid = e.id + '-' + ymd(d.s);
     if (d.b) {
       const km = d.b.km + (/^[0-9]/.test(d.b.km) ? ' km' : '');
@@ -965,36 +988,115 @@ function loadFav() {
 }
 function saveFav() { try { localStorage.setItem(FAV_KEY, JSON.stringify([...FAV])); } catch (err) { /* sense emmagatzematge */ } }
 loadFav();
-const isFav = (id) => FAV.has(id);
-const favList = () => EV.filter((e) => FAV.has(e.id));
-const favLbl = (e) => t(isFav(e.id) ? 'favOffLbl' : 'favOnLbl', { n: e.nom });
-function favBtn(e) { return `<button type="button" class="fav" data-fav="${esc(e.id)}" aria-pressed="${isFav(e.id)}" aria-label="${esc(favLbl(e))}" title="${esc(favLbl(e))}">${HEART}</button>`; }
+// Opcions per distància: cada brevet que encara no ha passat (data + distància) o cada distància d'una cursa amb diverses.
+// Amb una sola opció (o cap), es desa la cursa sencera. Un «id» sol sobre una cursa amb opcions vol dir «totes» (format antic).
+function favOpts(e) {
+  if (e._fo) return e._fo;
+  let o = [];
+  if (e.brevets) {
+    o = e.brevets.filter((b) => { const [y, mo, da] = b.d.split('/').map(Number); return new Date(y, mo - 1, da + 1) > TODAY; })
+      .map((b) => ({ k: e.id + '@' + b.d + '|' + b.km, km: b.km, d: b.d, b }));
+  } else if (e.rec && e.rec.length > 1) {
+    o = e.rec.map((r, i) => ({ k: e.id + '@' + r.km + (e.rec.filter((x) => x.km === r.km).length > 1 ? '#' + i : ''), km: r.km, r }));
+  }
+  return (e._fo = o.length > 1 ? o : []);
+}
+function savedOpts(e) { const o = favOpts(e); return FAV.has(e.id) ? o : o.filter((x) => FAV.has(x.k)); }
+const savedKeys = (e) => new Set(savedOpts(e).map((x) => x.k));
+function isFav(e) { return favOpts(e).length ? savedOpts(e).length > 0 : FAV.has(e.id); }
+const favList = () => EV.filter(isFav);
+function optLabel(o) {
+  if (o.b) { const [, mo, da] = o.d.split('/').map(Number); return da + ' ' + I18N[lang].months[mo - 1] + ' · ' + o.km + (/^[0-9]/.test(o.km) ? ' km' : ''); }
+  return o.km + ' km' + (o.r && o.r.m ? ' · ' + L(o.r.m) : '');
+}
+const favLbl = (e) => t(isFav(e) ? 'favOffLbl' : 'favOnLbl', { n: e.nom });
+function favBtn(e) { return `<button type="button" class="fav" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}" aria-label="${esc(favLbl(e))}" title="${esc(favLbl(e))}">${HEART}</button>`; }
+function optLbl(e, o, on) { return t(on ? 'favOffLbl' : 'favOnLbl', { n: e.nom + ' · ' + optLabel(o) }); }
+function favRowBtn(e, o) { const on = savedKeys(e).has(o.k), l = optLbl(e, o, on); return `<button type="button" class="fav favrow" data-fav="${esc(e.id)}" data-k="${esc(o.k)}" aria-pressed="${on}" aria-label="${esc(l)}" title="${esc(l)}">${HEART}</button>`; }
+function favChips(e) {
+  const sk = savedKeys(e);
+  return favOpts(e).map((o) => `<button type="button" class="favchip" data-fav="${esc(e.id)}" data-k="${esc(o.k)}" aria-pressed="${sk.has(o.k)}">${HEART}<span>${esc(optLabel(o))}</span></button>`).join('');
+}
+// Propera data entre les opcions desades (o la propera de la cursa si no té opcions)
+function favNext(e) {
+  if (!favOpts(e).length) return nextDate(e);
+  let best = null;
+  savedOpts(e).forEach((x) => {
+    let d = null;
+    if (x.b) { const [y, mo, da] = x.d.split('/').map(Number); d = new Date(y, mo - 1, da); if (d < TODAY) d = null; } else d = nextDate(e);
+    if (d && (!best || d < best)) best = d;
+  });
+  return best;
+}
+// Per a l'.ics: només els dies de les opcions desades
+function favPred(e) {
+  if (!favOpts(e).length) return undefined;
+  const sk = savedKeys(e);
+  return (d) => !d.b || sk.has(e.id + '@' + d.b.d + '|' + d.b.km);
+}
 function updateSeasonN() {
   const n = favList().length;
   document.querySelectorAll('.seasonn').forEach((b) => { b.textContent = n; b.hidden = !n; });
 }
 function syncFavUI() {
-  document.querySelectorAll('button.fav[data-fav]').forEach((b) => {
+  document.querySelectorAll('button.fav[data-fav]:not([data-k])').forEach((b) => {
     const e = EV.find((x) => x.id === b.dataset.fav); if (!e) return;
-    b.setAttribute('aria-pressed', String(isFav(e.id))); b.setAttribute('aria-label', favLbl(e)); b.title = favLbl(e);
+    b.setAttribute('aria-pressed', String(isFav(e))); b.setAttribute('aria-label', favLbl(e)); b.title = favLbl(e);
+  });
+  document.querySelectorAll('[data-fav][data-k]').forEach((b) => {
+    const e = EV.find((x) => x.id === b.dataset.fav); if (!e) return;
+    const o = favOpts(e).find((x) => x.k === b.dataset.k); if (!o) return;
+    const on = savedKeys(e).has(o.k);
+    b.setAttribute('aria-pressed', String(on));
+    if (b.classList.contains('fav')) { const l = optLbl(e, o, on); b.setAttribute('aria-label', l); b.title = l; }
   });
   document.querySelectorAll('.favb[data-fav]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(isFav(b.dataset.fav)));
-    const sp = b.querySelector('span'); if (sp) sp.textContent = t(isFav(b.dataset.fav) ? 'favDetOn' : 'favDetOff');
+    const e = EV.find((x) => x.id === b.dataset.fav); if (!e) return;
+    b.setAttribute('aria-pressed', String(isFav(e)));
+    const sp = b.querySelector('span'); if (sp) sp.textContent = t(isFav(e) ? 'favDetOn' : 'favDetOff');
   });
-  EV.forEach((e) => { if (e.el) e.el.classList.toggle('fav', isFav(e.id)); });
+  EV.forEach((e) => { if (e.el) e.el.classList.toggle('fav', isFav(e)); });
   updateSeasonN();
   if (state.season) renderSeason();
 }
-function toggleFav(id) {
-  if (!EV.some((e) => e.id === id)) return;
-  if (FAV.has(id)) FAV.delete(id); else FAV.add(id);
+function toggleFav(id, k) {
+  const e = EV.find((x) => x.id === id); if (!e) return;
+  const o = favOpts(e);
+  if (k === undefined || !o.length) {
+    if (FAV.has(id)) { FAV.delete(id); o.forEach((x) => FAV.delete(x.k)); } else FAV.add(id);
+  } else {
+    if (FAV.has(id)) { FAV.delete(id); o.forEach((x) => FAV.add(x.k)); } // format antic: «totes» passa a una per una
+    if (FAV.has(k)) FAV.delete(k); else FAV.add(k);
+  }
   saveFav(); syncFavUI();
 }
+// Finestra per triar distàncies des de la llista o la pàgina de la temporada
+let favPop = null;
+function closeFavPop() { if (favPop) { favPop.remove(); favPop = null; } }
+function openFavPop(btn, e) {
+  closeFavPop();
+  const p = document.createElement('div'); p.className = 'favpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', t('favPick'));
+  p.innerHTML = `<div class="favpt">${esc(e.nom)} · ${esc(t('favPick'))}</div><div class="favchips">${favChips(e)}</div><button type="button" class="favdone" data-favdone>${esc(t('favDone'))}</button>`;
+  document.body.appendChild(p); favPop = p;
+  const r = btn.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
+  p.style.left = Math.max(8, Math.min(r.right - pw, innerWidth - pw - 8)) + 'px';
+  p.style.top = (r.bottom + 6 + ph > innerHeight - 8 ? Math.max(8, r.top - ph - 6) : r.bottom + 6) + 'px';
+  const c = p.querySelector('.favchip'); if (c) c.focus();
+}
 document.addEventListener('click', (ev) => {
-  const b = ev.target.closest('[data-fav]'); if (!b) return;
-  ev.preventDefault(); ev.stopPropagation(); toggleFav(b.dataset.fav);
+  if (ev.target.closest('[data-favdone]')) { closeFavPop(); return; }
+  const b = ev.target.closest('[data-fav]');
+  if (!b) { if (!ev.target.closest('.favpop')) closeFavPop(); return; }
+  ev.preventDefault(); ev.stopPropagation();
+  const e = EV.find((x) => x.id === b.dataset.fav); if (!e) return;
+  if (b.dataset.k !== undefined) { toggleFav(e.id, b.dataset.k); return; }
+  if (favOpts(e).length) { if (favPop && favPop.contains(b)) return; openFavPop(b, e); return; }
+  toggleFav(e.id);
 });
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeFavPop(); });
+// Al mòbil la finestra va fixa a baix: no es tanca amb el scroll ni amb els canvis de mida de la barra del navegador
+addEventListener('resize', () => { if (!isM()) closeFavPop(); });
+document.addEventListener('scroll', (ev) => { if (favPop && !isM() && !favPop.contains(ev.target)) closeFavPop(); }, true);
 addEventListener('storage', (ev) => { if (ev.key === FAV_KEY) { loadFav(); syncFavUI(); } });
 
 const seasonEl = document.getElementById('season');
@@ -1015,16 +1117,17 @@ function renderSeason() {
   const all = favList();
   const byName = (a, b) => a.nom.localeCompare(b.nom, lang);
   const up = [], tbc = [], past = [];
-  all.forEach((e) => { if (nextDate(e)) up.push(e); else if (status(e) === 'past') past.push(e); else tbc.push(e); });
-  up.sort((a, b) => (nextDate(a) - nextDate(b)) || byName(a, b)); tbc.sort(byName); past.sort(byName);
+  all.forEach((e) => { if (favNext(e)) up.push(e); else if (status(e) === 'past') past.push(e); else tbc.push(e); });
+  up.sort((a, b) => (favNext(a) - favNext(b)) || byName(a, b)); tbc.sort(byName); past.sort(byName);
   const card = (e) => {
-    const nd = nextDate(e);
-    const meta = e.brevets ? e.brevets.length + ' ' + (e.brevets.length === 1 ? t('brevet1') : t('brevetN')) : e.rec ? '' : (e.km || '').split(' / ')[0];
+    const nd = favNext(e), multi = favOpts(e).length > 0;
+    const meta = multi ? '' : e.brevets ? e.brevets.length + ' ' + (e.brevets.length === 1 ? t('brevet1') : t('brevetN')) : e.rec ? '' : (e.km || '').split(' / ')[0];
     const date = nd ? fmtDate(nd) : needsConfirm(e) ? t('dc') : '';
-    return `<div class="sitem">${icon(e.tipus).replace('<svg ', '<svg class="sic" ')}<div><div class="n">${esc(e.nom)}</div><div class="s">${esc(L(e.lloc))}${meta ? ' · ' + esc(meta) : ''}</div>${date ? `<div class="sd">${esc(date)}</div>` : ''}${kmRow(e)}</div><div class="sact">${e.x != null ? `<button type="button" class="sbtn" data-smap="${esc(e.id)}">${esc(t('toMap'))}</button>` : ''}<a class="sbtn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(linkLabel(e))} ↗</a>${favBtn(e)}</div></div>`;
+    const opts = multi ? `<div class="sopts">${savedOpts(e).map((o) => `<span class="sopt">${esc(optLabel(o))}</span>`).join('')}</div>` : kmRow(e);
+    return `<div class="sitem">${icon(e.tipus).replace('<svg ', '<svg class="sic" ')}<div><div class="n">${esc(e.nom)}</div><div class="s">${esc(L(e.lloc))}${meta ? ' · ' + esc(meta) : ''}</div>${date ? `<div class="sd">${esc(date)}</div>` : ''}${opts}</div><div class="sact">${e.x != null ? `<button type="button" class="sbtn" data-smap="${esc(e.id)}">${esc(t('toMap'))}</button>` : ''}<a class="sbtn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(linkLabel(e))} ↗</a>${favBtn(e)}</div></div>`;
   };
   const grp = (k, l) => (l.length ? `<h3 class="sgrp">${esc(t(k))} (${l.length})</h3><div class="slist">${l.map(card).join('')}</div>` : '');
-  const icsN = all.filter((e) => icsDays(e).length).length;
+  const icsN = all.filter((e) => icsDays(e).filter(favPred(e) || (() => true)).length).length;
   const body = all.length
     ? `${icsN ? `<div class="sbar"><button type="button" class="copy" data-sics>${esc(t('seasonIcs'))}</button></div>` : ''}${grp('seasonUp', up)}${grp('seasonTbc', tbc)}${grp('seasonPast', past)}`
     : `<div class="sempty"><p>${esc(t('seasonEmpty'))}</p><button type="button" class="copy" data-sback>${esc(t('seasonBack').replace('← ', ''))}</button></div>`;
@@ -1034,7 +1137,7 @@ seasonEl.addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.sback !== undefined) { setSeason(false); return; }
   if (b.dataset.smap) { seasonGo(b.dataset.smap); return; }
-  if (b.dataset.sics !== undefined) downloadICSList(favList().filter((e) => icsDays(e).length), 'la-meva-temporada.ics');
+  if (b.dataset.sics !== undefined) downloadICSList(favList().filter((e) => icsDays(e).filter(favPred(e) || (() => true)).length), 'la-meva-temporada.ics', favPred);
 });
 document.getElementById('seasonbtn').addEventListener('click', () => setSeason(true));
 document.getElementById('mseason').addEventListener('click', () => setSeason(true));
@@ -1405,6 +1508,7 @@ function applyLang() {
 
 /* ---------- llista i detall ---------- */
 function render() {
+  closeFavPop();
   const list = document.getElementById('list'); list.innerHTML = '';
   EV.forEach((e) => { e._vis = visible(e); });
   renderCal();
@@ -1412,7 +1516,7 @@ function render() {
   const vis = EV.filter((e) => e._vis).sort(state.sort === 'date'
     ? (a, b) => { const da = nextDate(a), db = nextDate(b); return da && db ? (da - db || byName(a, b)) : da ? -1 : db ? 1 : byName(a, b); }
     : byName);
-  EV.forEach((e) => { if (!e.el) return; e.el.classList.toggle('dim', !e._vis); e.el.classList.toggle('sel', e.id === state.sel); e.el.classList.toggle('fav', isFav(e.id)); });
+  EV.forEach((e) => { if (!e.el) return; e.el.classList.toggle('dim', !e._vis); e.el.classList.toggle('sel', e.id === state.sel); e.el.classList.toggle('fav', isFav(e)); });
   updateSeasonN();
   document.getElementById('count').textContent = t('count', { n: vis.length, t: EV.length }) + senCountText();
   document.getElementById('clear').hidden = !filtersActive();
@@ -1433,13 +1537,15 @@ function render() {
   });
   renderSenderList(list);
 }
-function brvTable(b, any) {
+function brvTable(b, any, fe) {
   return `<div class="brv"><div class="brvh">${esc(t('cal'))} ${any || ''}${b.some((x) => x.u) ? esc(t('calHint')) : ''}</div>${b.map((x, i) => {
     const lab = `<span>${fd(x.d)}${x.n ? ' · ' + esc(x.n) : ''}</span><b>${esc(x.km)}${/^[0-9]/.test(x.km) ? ' km' : ''}</b>`;
     const [y, mo, da] = x.d.split('/').map(Number);
     const up = new Date(y, mo - 1, da + 1) > TODAY;
     const btn = up ? `<button type="button" class="icsrow" data-i="${i}" title="${esc(t('ics'))}" aria-label="${esc(t('ics') + ': ' + fd(x.d) + ' · ' + x.km + (/^[0-9]/.test(x.km) ? ' km' : ''))}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2.5h10A1.5 1.5 0 0 1 14.5 4v9a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13V4A1.5 1.5 0 0 1 3 2.5Zm0 3V13h10V5.5H3Zm1-4.5h1.5v2H4V1Zm6.5 0H12v2h-1.5V1ZM8 7.5h1.5V9H8V7.5Zm0 2.5h1.5v1.5H8V10Zm-2.5-2.5H7V9H5.5V7.5Z" fill="currentColor"/></svg></button>` : '<span class="icsph"></span>';
-    return `<div class="brvrow">${x.u ? `<a class="brvr" href="${esc(x.u)}" target="_blank" rel="noopener">${lab}</a>` : `<div class="brvr">${lab}</div>`}${btn}</div>`;
+    const fo = fe ? favOpts(fe) : [], fx = fo.find((z) => z.b === x);
+    const hb = !fo.length ? '' : fx ? favRowBtn(fe, fx) : '<span class="icsph"></span>';
+    return `<div class="brvrow">${x.u ? `<a class="brvr" href="${esc(x.u)}" target="_blank" rel="noopener">${lab}</a>` : `<div class="brvr">${lab}</div>`}${hb}${btn}</div>`;
   }).join('')}</div>`;
 }
 function recTable(e) {
@@ -1479,7 +1585,7 @@ function renderDetail() {
   if (e.dc) rows.push([t('rowDate'), { html: `<span class="dcb">${esc(t('dc'))}</span> <span class="dcn">${esc(t('dcNote', { x: DCN[e.id][lang] }))}</span>` }]);
   else if (needsConfirm(e)) rows.push([t('rowDate'), { html: `<span class="dcb">${esc(t('dc'))}</span>` }]);
   const dl = rows.filter((r) => r[1]).map((r) => `<dt>${esc(r[0])}</dt><dd>${typeof r[1] === 'object' ? r[1].html : esc(r[1])}</dd>`).join('');
-  d.innerHTML = `<button class="close" aria-label="${esc(t('close'))}">×</button><span class="badge">${esc(ty)}</span><h2>${esc(e.nom)}</h2><div class="where">${esc(L(e.lloc))}</div><p>${esc(L(e.desc))}</p><dl>${dl}</dl>${e.rec ? recTable(e) : ''}${e.brevets ? brvTable(e.brevets, e.any) : ''}<div class="acts"><button type="button" class="favb" data-fav="${esc(e.id)}" aria-pressed="${isFav(e.id)}">${HEART}<span>${esc(t(isFav(e.id) ? 'favDetOn' : 'favDetOff'))}</span></button><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(linkLabel(e))} ↗</a>${e.ig ? `<a class="igl" href="${esc(e.ig)}" target="_blank" rel="noopener">${esc(t("lIgRoute"))} ↗</a>` : ''}<button class="copy onlym" type="button" data-tomap>${esc(t('toMap'))}</button><button class="copy" type="button" data-copy>${esc(t('copy'))}</button>${icsDays(e).length ? `<button class="copy ics" type="button">${esc(t(e.brevets && icsDays(e).length > 1 ? 'icsAll' : 'ics'))}</button>` : ''}</div>${linkNote(e)}<div class="src">${esc(sourceLine(e))}</div>`;
+  d.innerHTML = `<button class="close" aria-label="${esc(t('close'))}">×</button><span class="badge">${esc(ty)}</span><h2>${esc(e.nom)}</h2><div class="where">${esc(L(e.lloc))}</div><p>${esc(L(e.desc))}</p><dl>${dl}</dl>${e.rec ? recTable(e) : ''}${e.brevets ? brvTable(e.brevets, e.any, e) : ''}${favOpts(e).length && !e.brevets ? `<div class="favd"><span class="favdl">${esc(t('favDetLbl'))}</span><div class="favchips">${favChips(e)}</div></div>` : ''}<div class="acts">${favOpts(e).length ? '' : `<button type="button" class="favb" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}">${HEART}<span>${esc(t(isFav(e) ? 'favDetOn' : 'favDetOff'))}</span></button>`}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(linkLabel(e))} ↗</a>${e.ig ? `<a class="igl" href="${esc(e.ig)}" target="_blank" rel="noopener">${esc(t("lIgRoute"))} ↗</a>` : ''}<button class="copy onlym" type="button" data-tomap>${esc(t('toMap'))}</button><button class="copy" type="button" data-copy>${esc(t('copy'))}</button>${icsDays(e).length ? `<button class="copy ics" type="button">${esc(t(e.brevets && icsDays(e).length > 1 ? 'icsAll' : 'ics'))}</button>` : ''}</div>${linkNote(e)}<div class="src">${esc(sourceLine(e))}</div>`;
   d.classList.add('on');
   d.querySelector('.close').onclick = () => { state.sel = null; renderDetail(); render(); writeHash(); };
   const ib = d.querySelector('.ics');
@@ -1721,10 +1827,10 @@ function renderCal() {
 function downloadAllICS() {
   downloadICSList(EV.filter((e) => e._vis && (e._cd === undefined ? (e._cd = icsDays(e)) : e._cd).length), 'curses-ultraciclisme.ics');
 }
-function downloadICSList(list, filename) {
+function downloadICSList(list, filename, predOf) {
   const skip = /^(BEGIN:VCALENDAR|VERSION:|PRODID:|CALSCALE:|METHOD:|END:VCALENDAR)/;
   const body = [];
-  list.forEach((e) => buildICS(e).split('\r\n').forEach((l) => { if (l && !skip.test(l)) body.push(l); }));
+  list.forEach((e) => buildICS(e, undefined, predOf ? predOf(e) : undefined).split('\r\n').forEach((l) => { if (l && !skip.test(l)) body.push(l); }));
   const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Josep Tarres//Mapa de l ultraciclisme//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(body, ['END:VCALENDAR']).join('\r\n') + '\r\n';
   const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
